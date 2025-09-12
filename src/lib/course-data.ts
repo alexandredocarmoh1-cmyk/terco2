@@ -23,8 +23,8 @@ export const modules: Module[] = [
     description: 'Lista atualizada de materiais, contas e links essenciais.',
     imageSrc: 'https://picsum.photos/seed/fornecedores/400/225',
     imageHint: 'materials list',
-    metadata: { lessons: 3, duration: '15 min', hasPdf: true },
-    link: '#',
+    metadata: { lessons: 0, duration: '0 min', hasPdf: true },
+    link: '/modules/meus-fornecedores',
     videos: []
   },
   {
@@ -281,5 +281,3 @@ export const bonuses: Bonus[] = [
     videos: []
   },
 ];
-
-    

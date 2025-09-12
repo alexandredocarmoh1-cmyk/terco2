@@ -1,12 +1,16 @@
 
 import { modules } from '@/lib/course-data';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import ModuleClientPage from './client-page';
 
 export default function ModulePage({ params }: { params: { slug: string } }) {
+  if (params.slug === 'meus-fornecedores') {
+    redirect('/modules/meus-fornecedores');
+  }
+  
   const module = modules.find(m => m.link === `/modules/${params.slug}`);
 
   if (!module) {
@@ -34,7 +38,10 @@ export default function ModulePage({ params }: { params: { slug: string } }) {
 }
 
 export async function generateStaticParams() {
-  return modules.filter(m => m.videos && m.videos.length > 0).map(module => ({
-    slug: module.link.split('/').pop(),
+  return modules
+    .filter(m => m.videos && m.videos.length > 0)
+    .filter(m => m.link !== '/modules/meus-fornecedores') // Exclude the special page
+    .map(module => ({
+      slug: module.link.split('/').pop(),
   }));
 }
