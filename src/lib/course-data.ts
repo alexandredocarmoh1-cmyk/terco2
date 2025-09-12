@@ -261,7 +261,7 @@ export const bonuses: Bonus[] = [
   {
     title: 'Embalagens',
     description: 'Como embalar e apresentar seus terços de forma profissional.',
-    imageSrc: 'https://picsum.photos/seed/embalagens/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1aaohDyzu3oRinohF6JwqU-jnHZhZHnvk',
     imageHint: 'packaging ideas',
     metadata: { lessons: 3, duration: '25 min', hasPdf: true },
     link: '/bonus/embalagens',
