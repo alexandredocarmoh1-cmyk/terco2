@@ -9,22 +9,22 @@ function MaterialsSection() {
   return (
     <>
       <section id="materials-box">
-        <div className="mat-card">
+        <div class="mat-card">
           <h3>🧾 Lista de materiais indispensáveis para execução:</h3>
-          <div className="pill-grid">
-            <span className="pill p-rose">🧷 Tesoura</span>
-            <span className="pill p-blue">🔪 Alicate de corte</span>
-            <span className="pill p-orange">🔥 Isqueiro</span>
-            <span className="pill p-mint">🗜️ Alicate bico redondo</span>
-            <span className="pill p-pink">🧪 Canudinho</span>
-            <span className="pill p-lilac">📏 Régua ou fita métrica</span>
+          <div class="pill-grid">
+            <span class="pill p-rose">🧷 Tesoura</span>
+            <span class="pill p-blue">🔪 Alicate de corte</span>
+            <span class="pill p-orange">🔥 Isqueiro</span>
+            <span class="pill p-mint">🗜️ Alicate bico redondo</span>
+            <span class="pill p-pink">🧪 Canudinho</span>
+            <span class="pill p-lilac">📏 Régua ou fita métrica</span>
           </div>
-          <div className="tip">💡 <strong>Dica:</strong> Indicamos comprar um kit de alicates de biju; você encontra facilmente na internet kits com 3 alicates.</div>
+          <div class="tip">💡 <strong>Dica:</strong> Indicamos comprar um kit de alicates de biju; você encontra facilmente na internet kits com 3 alicates.</div>
         </div>
 
-        <div className="mat-card">
+        <div class="mat-card">
           <h3>🧰 Itens para montagem das peças em si:</h3>
-          <div className="cols">
+          <div class="cols">
             <div>
               <h4>🧵 Fios e fitas</h4>
               <ul>
@@ -72,7 +72,7 @@ function MaterialsSection() {
             </div>
           </div>
 
-          <div className="cta">
+          <div class="cta">
             <Link className="btn-primary" href="/modules/meus-fornecedores">Ver Fornecedores</Link>          </div>
         </div>
       </section>
@@ -193,7 +193,6 @@ export default function ModuleClientPage({ module }: { module: Module }) {
                 <div class="lesson-body">
                   <div class="title">${l.title||''}</div>
                   <div class="meta">${duration > 0 ? `<span>${duration} min</span>` : ''}</div>
-                  ${materialsHtml}
                 </div>
               </article>`;
           }).join("");
@@ -204,6 +203,7 @@ export default function ModuleClientPage({ module }: { module: Module }) {
         const btn = e.target.closest('.play'); if(!btn) return;
         e.preventDefault();
         const wrap = btn.closest('.lesson-media');
+        if (!wrap) return;
         const url = decodeURI(wrap.dataset.url||""); const start = Number(wrap.dataset.start||0);
         const src = embedFrom(url, start);
 

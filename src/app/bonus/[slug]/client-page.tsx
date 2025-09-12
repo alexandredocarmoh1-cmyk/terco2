@@ -111,6 +111,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
         const btn = e.target.closest('.play'); if(!btn) return;
         e.preventDefault();
         const wrap = btn.closest('.lesson-media');
+        if (!wrap) return;
         const url = decodeURI(wrap.dataset.url||""); const start = Number(wrap.dataset.start||0);
         const src = embedFrom(url, start);
 
