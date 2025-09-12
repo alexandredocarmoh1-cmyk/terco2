@@ -21,7 +21,7 @@ export default function ModulePage({ params }: { params: { slug: string } }) {
     <>
         <div className="back-btn-container">
           <Button asChild variant="ghost">
-            <Link href="/">
+            <Link href="/" scroll={false}>
               <ArrowLeft className="mr-2 h-4 w-4" />
               Voltar para os Módulos
             </Link>
