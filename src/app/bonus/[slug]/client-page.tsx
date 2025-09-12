@@ -5,7 +5,7 @@
 import { useEffect, useRef } from 'react';
 import type { Bonus } from '@/lib/course-data';
 import Link from 'next/link';
-import { AlertTriangle, Sparkles, CheckSquare, ClipboardCopy, MessageSquare, ArrowRight, Info } from 'lucide-react';
+import { AlertTriangle, Sparkles, CheckSquare, ClipboardCopy, MessageSquare, ArrowRight, Info, Sheet } from 'lucide-react';
 
 export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
   const isVipModule = bonus.link.endsWith('grupo-vip-de-alunas');
@@ -13,15 +13,19 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const lessons = (bonus?.videos || []).map((video, index) => ({
-        id: `${bonus.link}-${index}`,
-        video_url: video.replace("?si=", "&").replace(/&rel=0&showinfo=0&controls=0/g, ""),
-        title: `Aula ${index + 1}`,
-        description: '',
-        duration_min: 0, 
-        pdf_url: null,
-        order: index
-      }));
+      const lessons = (bonus?.videos || []).map((video, index) => {
+        const url = typeof video === 'string' ? video : video.url;
+        const materials = typeof video === 'string' ? undefined : video.materials;
+        return {
+          id: `${bonus.link}-${index}`,
+          video_url: url.replace("?si=", "&").replace(/&rel=0&showinfo=0&controls=0/g, ""),
+          title: `Aula ${index + 1}`,
+          description: '',
+          duration_min: 0, 
+          materials: materials,
+          order: index
+        }
+      });
 
       // ==== DEDUPLICAÇÃO e ORDENAÇÃO ====
       const seen = new Set();
@@ -35,7 +39,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
 
       // ==== MÉTRICAS DO MÓDULO ====
       const totalMin = uniq.reduce((s,l)=> s + (Number(l.duration_min)||0), 0);
-      const hasPdf = uniq.some(l => !!l.pdf_url);
+      const hasPdf = uniq.some(l => !!l.materials?.some(m => m.url.includes('pdf')));
       const $met = document.getElementById('modMetrics');
       if ($met) {
         const pill = (txt, icon) => `<span class="pill">${icon} ${txt}</span>`;
@@ -71,6 +75,16 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
             const poster = posterFrom(l.video_url) || '';
             const startAt = Number(l.start_at)||0;
             const duration = l.duration_min || 0;
+            
+            const materialsHtml = (l.materials || []).map(mat => {
+                const isPdf = mat.url.includes('.pdf') || (mat.url.includes('drive.google.com') && !mat.url.includes('spreadsheets'));
+                const isSheet = mat.url.includes('spreadsheets');
+                let icon = '📄';
+                if(isSheet) icon = '📊';
+
+                return `<div class="pdf">${icon} <a href="${mat.url}" target="_blank" rel="noopener">${mat.title}</a></div>`;
+            }).join('');
+
             return `
               <article class="lesson-card">
                 <div class="lesson-media" data-url="${encodeURI(l.video_url||'')}" data-start="${startAt}">
@@ -84,7 +98,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
                   <div class="meta"><span>Aula ${i+1}</span> ${duration > 0 ? `<span>•</span> <span>${duration} min</span>` : ''}</div>
                   <div class="title">${l.title||''}</div>
                   ${l.description ? `<div class="desc">${l.description||''}</div>` : ''}
-                  ${l.pdf_url ? `<div class="pdf">📄 <a href="${l.pdf_url}" target="_blank" rel="noopener">Baixar PDF</a></div>` : ``}
+                  ${materialsHtml}
                 </div>
               </article>`;
           }).join("");
@@ -210,34 +224,42 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           max-width: 720px;
           margin: 2rem auto;
           background-color: #fff;
-          border: 1px solid #fca5a5;
+          border: 1px solid #e5e7eb;
           border-radius: 1rem;
-          padding: 2rem;
-          box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+          padding: 2.5rem;
+          box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
         }
         .vip-card { margin-bottom: 1.5rem; }
         .vip-card:last-child { margin-bottom: 0; }
         .vip-warn {
-          background-color: #fff1f2;
+          background-color: #fffbeb;
+          border: 1px solid #fde68a;
           border-radius: 0.75rem;
-          padding: 1rem;
-        }
-        .vip-warn .title {
+          padding: 1.25rem;
           display: flex;
           align-items: center;
-          gap: 0.5rem;
-          font-size: 1.25rem;
+          gap: 1rem;
+        }
+        
+        .vip-warn .icon-wrap {
+            background: #fef3c7;
+            border-radius: 999px;
+            padding: 0.75rem;
+            flex-shrink: 0;
+        }
+        .vip-warn .title {
+          font-size: 1.125rem;
           font-weight: 700;
-          color: #be123c;
+          color: #92400e;
         }
         .vip-warn p {
-          margin-top: 0.75rem;
-          color: #4b5563;
-          padding-left: 0.5rem;
+          margin-top: 0.25rem;
+          color: #92400e;
+          font-size: 0.875rem;
         }
         .vip-warn p .price {
           font-weight: 700;
-          color: #166534;
+          color: #15803d;
         }
 
         .vip-card h3 {
@@ -248,9 +270,10 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           font-weight: 700;
           margin-bottom: 1rem;
         }
-        .vip-pix-section h3 { color: #4f46e5; }
+        .vip-pix-section h3 { color: #4338ca; }
         .vip-field {
-          background-color: #f3f4f6;
+          background-color: #f9fafb;
+          border: 1px solid #e5e7eb;
           padding: 0.75rem 1rem;
           border-radius: 0.75rem;
           margin-bottom: 0.75rem;
@@ -287,7 +310,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           color: #4b5563;
         }
         .vip-field-copy button:hover { background: #d1d5db; }
-        .vip-whatsapp-section { background-color: #f0fdf4; padding: 1.5rem; border-radius: 0.75rem; }
+        .vip-whatsapp-section { background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 1.5rem; border-radius: 0.75rem; }
         .vip-whatsapp-section h3 { color: #166534; }
         #vip-wa {
           display: flex;
@@ -304,7 +327,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           margin-top: 1rem;
         }
         #vip-wa:hover { background-color: #16a34a; }
-        .vip-note { background-color: #fefce8; padding: 1rem; border-radius: 0.75rem; font-size: 0.875rem; color: #713f12; }
+        .vip-note { background-color: #eff6ff; border: 1px solid #bfdbfe; padding: 1rem; border-radius: 0.75rem; font-size: 0.875rem; color: #1e40af; }
         .vip-note p { margin: 0; }
         .vip-note strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;}
         
@@ -334,14 +357,16 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           </div>
         ) : (
           <div ref={vipLockRef} id="vip-lock">
-            <div className="vip-card vip-warn">
-              <h2 className="title">
-                  <AlertTriangle className="h-6 w-6" />
-                  Acesso Bloqueado!
-              </h2>
-              <p>
-                Esse bônus será liberado somente após a confirmação do pagamento da matrícula no valor único de <span className="price">R$10 reais.</span> ❤️
-              </p>
+             <div className="vip-card vip-warn">
+              <div className="icon-wrap">
+                <AlertTriangle className="h-6 w-6 text-amber-500" />
+              </div>
+              <div>
+                <h2 className="title">Acesso Bloqueado!</h2>
+                <p>
+                  Esse bônus será liberado após o PIX de <span className="price">R$10.</span>
+                </p>
+              </div>
             </div>
 
             <div className="vip-card vip-pix-section">
@@ -390,7 +415,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
 
             <div className="vip-card vip-note">
               <p>
-                <strong><CheckSquare className="h-5 w-5 text-green-600" /> Já pagou e ainda tá bloqueado?</strong>
+                <strong><Info className="h-5 w-5" /> Já pagou e ainda tá bloqueado?</strong>
                 Sem problema! É só mandar o comprovante no número do suporte que a gente te coloca no grupo VIP de alunas. ❤️
               </p>
             </div>
@@ -410,9 +435,3 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
     </>
   );
 }
-
-
-
-
-
-    

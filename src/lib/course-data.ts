@@ -10,7 +10,7 @@ export type Module = {
     hasPdf: boolean;
   };
   link: string;
-  videos: string[];
+  videos: (string | { url: string; materials?: { title: string; url: string }[] })[];
 };
 
 export type Bonus = Module & {
@@ -52,7 +52,7 @@ export const modules: Module[] = [
     description: 'Modelos leves para crianças.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1t1fueQK3k58_JngcPx6JzNeo1OpivaPg',
     imageHint: 'children crafts',
-    metadata: { lessons: 5, duration: '30 min', hasPdf: false },
+    metadata: { lessons: 3, duration: '30 min', hasPdf: false },
     link: '/modules/infantil',
     videos: [
         'https://www.youtube.com/embed/pbb28Qt6di0?si=vT58UWTeLauC2r9o',
@@ -65,7 +65,7 @@ export const modules: Module[] = [
     description: 'Personalização com nomes (alfabeto, montagem).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1H1TjyD62Dxv1jdXHHWYthXAgmp1yQgD-',
     imageHint: 'personalized names',
-    metadata: { lessons: 6, duration: '40 min', hasPdf: true },
+    metadata: { lessons: 4, duration: '40 min', hasPdf: true },
     link: '/modules/com-nome',
     videos: [
         'https://www.youtube.com/embed/GL5CkSKpYh8?si=jyeqG2foAWXrj5hn',
@@ -79,7 +79,7 @@ export const modules: Module[] = [
     description: 'Variedades e composições com entremeios.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=10_YQwMjUydQ3vuZpJW94cPInO2ND7yr9',
     imageHint: 'bead spacers',
-    metadata: { lessons: 4, duration: '20 min', hasPdf: false },
+    metadata: { lessons: 3, duration: '20 min', hasPdf: false },
     link: '/modules/entremeio',
     videos: [
         'https://www.youtube.com/embed/0Vr9FoN2L2U?si=jvXkbMKQ5ZdaZrSv',
@@ -92,7 +92,7 @@ export const modules: Module[] = [
     description: 'Técnica de trança e finalização.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1j0AIvaf978ipE1yhg-lOSNIca4_9JVCm',
     imageHint: 'braiding technique',
-    metadata: { lessons: 7, duration: '50 min', hasPdf: true },
+    metadata: { lessons: 4, duration: '50 min', hasPdf: true },
     link: '/modules/trancado',
     videos: [
         'https://www.youtube.com/embed/aIe9vsnyy0s?si=A6ZBZJwMY8jKusRV',
@@ -106,7 +106,7 @@ export const modules: Module[] = [
     description: 'Conjuntos combinando (ele/ela).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=14z3O_OORnQtvsoqVf99txm4B3FPUzD_j',
     imageHint: 'couples set',
-    metadata: { lessons: 4, duration: '35 min', hasPdf: false },
+    metadata: { lessons: 3, duration: '35 min', hasPdf: false },
     link: '/modules/casal',
     videos: [
         'https://www.youtube.com/embed/No-Lg7xahzg?si=c8mGixTSmu5KHW6y',
@@ -119,7 +119,7 @@ export const modules: Module[] = [
     description: 'Terço de pérolas com fio nylon.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1_CXPZ32kzA-r3qtzxnrrjLNrcYiAP0r_',
     imageHint: 'pearl rosary',
-    metadata: { lessons: 5, duration: '40 min', hasPdf: true },
+    metadata: { lessons: 7, duration: '40 min', hasPdf: true },
     link: '/modules/perolas',
     videos: [
         'https://www.youtube.com/embed/aMuyjh06fQ8?si=xG3QiZPouk7gr_XC',
@@ -136,7 +136,7 @@ export const modules: Module[] = [
     description: 'Passo a passo do nó tradicional.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1op9eRPgaTwycDMUAICXbBrOhOJ5_K-BK',
     imageHint: 'franciscan knot',
-    metadata: { lessons: 8, duration: '60 min', hasPdf: true },
+    metadata: { lessons: 1, duration: '60 min', hasPdf: true },
     link: '/modules/no-franciscano',
     videos: [
         'https://www.youtube.com/embed/kFs1NkEGyts?si=TgDtLcuGTmqZsMlS'
@@ -147,7 +147,7 @@ export const modules: Module[] = [
     description: 'Modelos especiais para noivas.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1rSkFNBEe8ukBUo95zNYfyKKJJ5fDAAmQ',
     imageHint: 'bridal rosary',
-    metadata: { lessons: 6, duration: '55 min', hasPdf: false },
+    metadata: { lessons: 3, duration: '55 min', hasPdf: false },
     link: '/modules/noiva',
     videos: [
         'https://www.youtube.com/embed/W5okZR8SQhk?si=lY4Go_ZoaKNiUbtW',
@@ -160,7 +160,7 @@ export const modules: Module[] = [
     description: 'Terços temáticos e cores litúrgicas.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1Yhh_h0VmJCFSJQXzNrY4wEtdqf-4xxot',
     imageHint: 'devotional themes',
-    metadata: { lessons: 9, duration: '70 min', hasPdf: true },
+    metadata: { lessons: 3, duration: '70 min', hasPdf: true },
     link: '/modules/devocional',
     videos: [
         'https://www.youtube.com/embed/8xafqNrwGj8?si=mblXBEgrmIAk7AnM',
@@ -200,7 +200,7 @@ export const modules: Module[] = [
     description: 'Produção em volume (batizado, primeira comunhão).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1efziHYEAy-HfNQeV1jH9najZ87iRD5Q1',
     imageHint: 'party favors',
-    metadata: { lessons: 5, duration: '40 min', hasPdf: true },
+    metadata: { lessons: 2, duration: '40 min', hasPdf: true },
     link: '/modules/lembrancinha',
     videos: [
         'https://www.youtube.com/embed/fmT1grLrxaI?si=8lYT4Ueup1-letSs',
@@ -212,7 +212,7 @@ export const modules: Module[] = [
     description: 'Mini terços/decenários para chaveiro.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1THiKqIHF3jtUqWfb1xJ36xiuRBCTOfle',
     imageHint: 'keychain rosary',
-    metadata: { lessons: 3, duration: '15 min', hasPdf: false },
+    metadata: { lessons: 2, duration: '15 min', hasPdf: false },
     link: '/modules/chaveiro',
     videos: [
         'https://www.youtube.com/embed/l--F_27lM7U?si=6BFZjNekPdTc02Ug',
@@ -244,7 +244,15 @@ export const bonuses: Bonus[] = [
     link: '/bonus/como-precificar-suas-pecas',
     videos: [
         'https://www.youtube.com/embed/2HIywMhs7eg?si=GgcFR7dyzU3UZjC0',
-        'https://www.youtube.com/embed/F8Er3sRjytE?si=bW2tIMi4cPU7XUku'
+        {
+          url: 'https://www.youtube.com/embed/F8Er3sRjytE?si=bW2tIMi4cPU7XUku',
+          materials: [
+            {
+              title: 'Planilha de Precificação',
+              url: 'https://docs.google.com/spreadsheets/d/11gM2mDHJ9WlYyZT6_2afi7tm6pPPmznJ/edit?gid=789276910#gid=789276910'
+            }
+          ]
+        }
     ]
   },
   {
@@ -252,7 +260,7 @@ export const bonuses: Bonus[] = [
     description: 'Luz, enquadramento e edição rápida.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1nEDwOcJqQdXtX2j2Hx21cDayueWYLKJv',
     imageHint: 'product photography',
-    metadata: { lessons: 4, duration: '45 min', hasPdf: true },
+    metadata: { lessons: 1, duration: '45 min', hasPdf: true },
     link: '/bonus/como-tirar-fotos-que-vendem',
     videos: [
         'https://www.youtube.com/embed/IdpCbWQjRi8?si=o5b8DuIMoA7ZHByE'
@@ -263,7 +271,7 @@ export const bonuses: Bonus[] = [
     description: 'Como embalar e apresentar seus terços de forma profissional.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1aaohDyzu3oRinohF6JwqU-jnHZhZHnvk',
     imageHint: 'packaging ideas',
-    metadata: { lessons: 3, duration: '25 min', hasPdf: true },
+    metadata: { lessons: 4, duration: '25 min', hasPdf: true },
     link: '/bonus/embalagens',
     videos: [
         'https://www.youtube.com/embed/lxlPFel08Kk?si=fM_p4kLyMLQXXZ7S',
@@ -278,6 +286,7 @@ export const bonuses: Bonus[] = [
     imageSrc: 'https://drive.google.com/uc?export=view&id=1EcjHndsEM64EmpLMV9isGrHZAdHWVTss',
     imageHint: 'community group',
     link: '/bonus/grupo-vip-de-alunas',
-    videos: ['dummy'] // Add a dummy video to force page generation
+    videos: ['dummy'], // Add a dummy video to force page generation
+    metadata: { hasPdf: false, lessons: 0, duration: '0 min' },
   },
 ];
