@@ -16,7 +16,13 @@ export default function Home() {
           Módulos Principais
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-          {modules.map((mod) => <CourseCard key={mod.title} {...mod} />)}
+          {modules.map((mod) => {
+            const metadata = mod.metadata ? { ...mod.metadata, lessons: mod.videos.length } : { lessons: mod.videos.length, duration: '0 min', hasPdf: false };
+            if (mod.link === '/modules/meus-fornecedores' || mod.link === '/modules/apostilas-digitais') {
+              metadata.lessons = 0;
+            }
+            return <CourseCard key={mod.title} {...mod} metadata={metadata} />;
+          })}
         </div>
 
         <h2 className="flex items-center gap-3 text-3xl font-headline font-bold text-foreground mt-16 mb-8">
@@ -24,7 +30,13 @@ export default function Home() {
           Bônus Especiais
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-          {bonuses.map((bonus) => <CourseCard key={bonus.title} {...bonus} isBonus />)}
+          {bonuses.map((bonus) => {
+            const metadata = bonus.metadata ? { ...bonus.metadata, lessons: bonus.videos.length } : { lessons: bonus.videos.length, duration: '0 min', hasPdf: false };
+            if (bonus.link === '/bonus/grupo-vip-de-alunas') {
+              metadata.lessons = 0;
+            }
+            return <CourseCard key={bonus.title} {...bonus} metadata={metadata} isBonus />;
+          })}
         </div>
       </main>
       <section className="py-16 bg-muted/50">
