@@ -153,7 +153,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
             const whatsInput = vipSection.querySelector<HTMLInputElement>('#whats-input');
             const phone = (whatsInput?.value || "").replace(/\D/g, '');
             const msg = encodeURIComponent(
-                "Olá! Enviei o comprovante do PIX de R$ 10,00 para o Grupo VIP de Alunas. Pode liberar meu acesso?"
+                "Olá! Aqui está o meu comprovante do PIX de R$ 10,00. Pode liberar meu acesso ao Grupo Vip de Alunas?"
             );
             waButton.href = `https://wa.me/55${phone}?text=${msg}`;
             waButton.target = "_blank";
