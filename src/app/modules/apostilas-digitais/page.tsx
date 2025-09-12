@@ -34,10 +34,19 @@ const outrosModelos = [
 
 type Pdf = { title: string; date: string; url: string };
 
+const PdfIcon = () => (
+    <svg viewBox="0 0 52 64" fill="none" xmlns="http://www.w3.org/2000/svg" style={{width: '32px', height:'40px'}}>
+        <path d="M32 0H4C1.79086 0 0 1.79086 0 4V60C0 62.2091 1.79086 64 4 64H48C50.2091 64 52 62.2091 52 60V20L32 0Z" fill="#F2F2F2"/>
+        <path d="M52 20V60C52 62.2091 50.2091 64 48 64H4C1.79086 64 0 62.2091 0 60V44H52V20Z" fill="#E85353"/>
+        <path d="M32 0L52 20H36C33.7909 20 32 18.2091 32 16V0Z" fill="#E0E0E0"/>
+        <text x="26" y="56" fill="white" textAnchor="middle" fontSize="20" fontWeight="bold" fontFamily="Arial">PDF</text>
+    </svg>
+);
+
 const PdfListItem = ({ pdf, onClick }: { pdf: Pdf; onClick: () => void }) => (
     <li className="ap-item" onClick={onClick}>
       <div className="ap-thumb">
-        <FileText size={28} />
+        <PdfIcon />
       </div>
       <div className="ap-title">
         <p>{pdf.title}</p>
@@ -45,7 +54,7 @@ const PdfListItem = ({ pdf, onClick }: { pdf: Pdf; onClick: () => void }) => (
       </div>
       <ChevronRight size={24} className="ap-arrow" />
     </li>
-  );
+);
   
 
 export default function ApostilasDigitaisPage() {
@@ -89,9 +98,18 @@ export default function ApostilasDigitaisPage() {
                 const item = <PdfListItem pdf={pdf} onClick={handleItemClick(pdf)} />;
                 
                 const tempDiv = document.createElement('div');
+                const pdfIconHtml = `
+                    <svg viewBox="0 0 52 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 32px; height: 40px;">
+                        <path d="M32 0H4C1.79086 0 0 1.79086 0 4V60C0 62.2091 1.79086 64 4 64H48C50.2091 64 52 62.2091 52 60V20L32 0Z" fill="#F2F2F2"/>
+                        <path d="M52 20V60C52 62.2091 50.2091 64 48 64H4C1.79086 64 0 62.2091 0 60V44H52V20Z" fill="#E85353"/>
+                        <path d="M32 0L52 20H36C33.7909 20 32 18.2091 32 16V0Z" fill="#E0E0E0"/>
+                        <text x="26" y="56" fill="white" text-anchor="middle" font-size="20" font-weight="bold" font-family="Arial">PDF</text>
+                    </svg>
+                `;
+
                 tempDiv.innerHTML = `
                     <li class="ap-item">
-                        <div class="ap-thumb"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+                        <div class="ap-thumb">${pdfIconHtml}</div>
                         <div class="ap-title">
                             <p>${pdf.title}</p>
                             <p class="ap-date">${pdf.date}</p>
@@ -147,7 +165,7 @@ export default function ApostilasDigitaisPage() {
         .ap-list { display: flex; flex-direction: column; gap: 10px; padding-left: 0; list-style: none; }
         .ap-item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; cursor: pointer; transition: all 0.2s; }
         .ap-item:hover { border-color: #D2A85C; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transform: translateY(-2px); }
-        .ap-thumb { width: 56px; height: 72px; object-fit: cover; border-radius: 8px; background: #f3f4f6; display: flex; align-items: center; justify-content: center; color: #9ca3af; flex-shrink: 0; }
+        .ap-thumb { width: 56px; height: 72px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .ap-title { flex: 1; font-weight: 600; color: #1f2937; }
         .ap-title p { margin: 0; }
         .ap-date { font-size: 0.875rem; color: #6b7280; font-weight: 400; margin-top: 4px; }
@@ -242,4 +260,5 @@ export default function ApostilasDigitaisPage() {
   );
 
     
+
 
