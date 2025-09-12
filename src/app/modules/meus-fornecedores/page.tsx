@@ -135,6 +135,8 @@ export default function MeusFornecedoresPage() {
         .btn{display: inline-flex; align-items: center; justify-content: center; padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:14px;text-decoration:none;color:#1f2937}
         .btn:hover{background:#f7f7f7}
         .btn.wa{background:var(--green);border-color:var(--green);color:#fff}
+        .btn.site{background:#808080;border-color:#808080;color:#fff}
+        .btn.ig{background:#8a3ab9;border-color:#8a3ab9;color:#fff}
         .badge{position:absolute;top:10px;right:10px;background:#fde68a;color:#7c5b13;font-weight:700;padding:4px 8px;border-radius:999px;font-size:12px}
         .back-btn-container { max-width:1050px;margin:16px auto;padding:0 16px; }
       `}</style>
@@ -192,9 +194,9 @@ export default function MeusFornecedoresPage() {
                   <div className="desc">{s.description||''}</div>
                   <div className="btnrow">
                     {wa   && <a className="btn wa" target="_blank" rel="noopener" href={wa}>WhatsApp</a>}
-                    {site && <a className="btn" target="_blank" rel="noopener" href={site}>Site</a>}
+                    {site && <a className="btn site" target="_blank" rel="noopener" href={site}>Site</a>}
                     {tel  && <a className="btn" href={tel}>Ligar</a>}
-                    {ig   && <a className="btn" target="_blank" rel="noopener" href={ig}>Instagram</a>}
+                    {ig   && <a className="btn ig" target="_blank" rel="noopener" href={ig}>Instagram</a>}
                   </div>
                 </article>
               )
