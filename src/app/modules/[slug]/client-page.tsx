@@ -73,8 +73,7 @@ function MaterialsSection() {
           </div>
 
           <div className="cta">
-            <Link className="btn-primary" href="/modules/meus-fornecedores">Ver Fornecedores</Link>
-          </div>
+            <Link className="btn-primary" href="/modules/meus-fornecedores">Ver Fornecedores</Link>          </div>
         </div>
       </section>
       <style>{`
@@ -107,15 +106,22 @@ export default function ModuleClientPage({ module }: { module: Module }) {
   
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const lessons = (module?.videos || []).map((video, index) => ({
-        id: `${module.link}-${index}`,
-        video_url: video.replace("?si=", "&").replace(/&rel=0&showinfo=0&controls=0/g, ""),
-        title: `Aula ${index + 1}`,
-        description: '',
-        duration_min: 0, 
-        pdf_url: null,
-        order: index
-      }));
+      const lessons = (module?.videos || []).map((video, index) => {
+        const url = typeof video === 'string' ? video : video.url;
+        const title = (typeof video === 'string' ? `Aula ${index + 1}` : video.title) || `Aula ${index + 1}`;
+        const description = typeof video === 'string' ? '' : video.description;
+        const duration_min = typeof video === 'string' ? 0 : video.duration_min;
+        const materials = typeof video === 'string' ? undefined : video.materials;
+        return {
+          id: `${module.link}-${index}`,
+          video_url: url.replace("?si=", "&").replace(/&rel=0&showinfo=0&controls=0/g, ""),
+          title: title,
+          description: description,
+          duration_min: duration_min || 0,
+          materials: materials,
+          order: index
+        };
+      });
 
       // ==== DEDUPLICAÇÃO e ORDENAÇÃO ====
       const seen = new Set();
@@ -129,7 +135,7 @@ export default function ModuleClientPage({ module }: { module: Module }) {
 
       // ==== MÉTRICAS DO MÓDULO ====
       const totalMin = uniq.reduce((s,l)=> s + (Number(l.duration_min)||0), 0);
-      const hasPdf = uniq.some(l => !!l.pdf_url);
+      const hasPdf = uniq.some(l => !!l.materials?.some(m => m.url.includes('pdf')));
       const $met = document.getElementById('modMetrics');
       if ($met) {
         const pill = (txt, icon) => `<span class="pill">${icon} ${txt}</span>`;
@@ -165,6 +171,16 @@ export default function ModuleClientPage({ module }: { module: Module }) {
             const poster = posterFrom(l.video_url) || '';
             const startAt = Number(l.start_at)||0;
             const duration = l.duration_min || 0;
+            
+            const materialsHtml = (l.materials || []).map(mat => {
+                const isPdf = mat.url.includes('.pdf') || (mat.url.includes('drive.google.com') && !mat.url.includes('spreadsheets'));
+                const isSheet = mat.url.includes('spreadsheets');
+                let icon = '📄';
+                if(isSheet) icon = '📊';
+
+                return `<div class="pdf">${icon} <a href="${mat.url}" target="_blank" rel="noopener">${mat.title}</a></div>`;
+            }).join('');
+
             return `
               <article class="lesson-card">
                 <div class="lesson-media" data-url="${encodeURI(l.video_url||'')}" data-start="${startAt}">
@@ -175,10 +191,10 @@ export default function ModuleClientPage({ module }: { module: Module }) {
                   </button>
                 </div>
                 <div class="lesson-body">
-                  <div class="meta"><span>Aula ${i+1}</span> ${duration > 0 ? `<span>•</span> <span>${duration} min</span>` : ''}</div>
+                  <div class="meta"><span class="pill-aula">Aula ${i+1}</span> ${duration > 0 ? `<span>${duration} min</span>` : ''}</div>
                   <div class="title">${l.title||''}</div>
                   ${l.description ? `<div class="desc">${l.description||''}</div>` : ''}
-                  ${l.pdf_url ? `<div class="pdf">📄 <a href="${l.pdf_url}" target="_blank" rel="noopener">Baixar PDF</a></div>` : ``}
+                  ${materialsHtml}
                 </div>
               </article>`;
           }).join("");
@@ -241,7 +257,8 @@ export default function ModuleClientPage({ module }: { module: Module }) {
           background:rgba(255,255,255,.92);font-weight:700;cursor:pointer; font-size: 14px;
         }
         .lesson-body{padding:12px 14px}
-        .meta{display:flex;gap:10px;align-items:center;color:#6b7280;font-size:12px;margin-bottom:6px}
+        .meta{display:flex;gap:10px;align-items:center;color:#6b7280;font-size:13px;margin-bottom:6px}
+        .meta .pill-aula { border:1px solid #ccc; padding: 2px 8px; border-radius: 999px; font-size: 12px;}
         .title{font-weight:700}
         .desc{font-size:14px;margin-top:4px;color:#374151}
         .pdf{margin-top:8px}

@@ -15,13 +15,16 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
     if (typeof window !== 'undefined') {
       const lessons = (bonus?.videos || []).map((video, index) => {
         const url = typeof video === 'string' ? video : video.url;
+        const title = (typeof video === 'string' ? `Aula ${index + 1}` : video.title) || `Aula ${index + 1}`;
+        const description = typeof video === 'string' ? '' : video.description;
+        const duration_min = typeof video === 'string' ? 0 : video.duration_min;
         const materials = typeof video === 'string' ? undefined : video.materials;
         return {
           id: `${bonus.link}-${index}`,
           video_url: url.replace("?si=", "&").replace(/&rel=0&showinfo=0&controls=0/g, ""),
-          title: `Aula ${index + 1}`,
-          description: '',
-          duration_min: 0, 
+          title: title,
+          description: description,
+          duration_min: duration_min || 0, 
           materials: materials,
           order: index
         }
@@ -95,7 +98,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
                   </button>
                 </div>
                 <div class="lesson-body">
-                  <div class="meta"><span>Aula ${i+1}</span> ${duration > 0 ? `<span>•</span> <span>${duration} min</span>` : ''}</div>
+                  <div class="meta"><span class="pill-aula">Aula ${i+1}</span> ${duration > 0 ? `<span>${duration} min</span>` : ''}</div>
                   <div class="title">${l.title||''}</div>
                   ${l.description ? `<div class="desc">${l.description||''}</div>` : ''}
                   ${materialsHtml}
@@ -194,7 +197,8 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           background:rgba(255,255,255,.92);font-weight:700;cursor:pointer; font-size: 14px;
         }
         .lesson-body{padding:12px 14px}
-        .meta{display:flex;gap:10px;align-items:center;color:#6b7280;font-size:12px;margin-bottom:6px}
+        .meta{display:flex;gap:10px;align-items:center;color:#6b7280;font-size:13px;margin-bottom:6px}
+        .meta .pill-aula { border:1px solid #ccc; padding: 2px 8px; border-radius: 999px; font-size: 12px;}
         .title{font-weight:700}
         .desc{font-size:14px;margin-top:4px;color:#374151}
         .pdf{margin-top:8px}

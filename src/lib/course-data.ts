@@ -10,7 +10,13 @@ export type Module = {
     hasPdf: boolean;
   };
   link: string;
-  videos: (string | { url: string; materials?: { title: string; url: string }[] })[];
+  videos: (string | { 
+    url: string; 
+    title?: string;
+    description?: string;
+    duration_min?: number;
+    materials?: { title: string; url: string }[] 
+  })[];
 };
 
 export type Bonus = Module & {
@@ -41,7 +47,7 @@ export const modules: Module[] = [
     description: 'Escolhendo os materiais (fios, contas, alicates).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1RO-AUgJckPzrd3EddcahJri9rX-Wtaur',
     imageHint: 'craft supplies',
-    metadata: { lessons: 8, duration: '45 min', hasPdf: true },
+    metadata: { lessons: 1, duration: '45 min', hasPdf: true },
     link: '/modules/materiais',
     videos: [
         'https://www.youtube.com/embed/VtvKkbRXoEY?si=A6Kx2dv71dwnSzPi'
@@ -243,16 +249,24 @@ export const bonuses: Bonus[] = [
     metadata: { lessons: 2, duration: '30 min', hasPdf: true },
     link: '/bonus/como-precificar-suas-pecas',
     videos: [
-        'https://www.youtube.com/embed/2HIywMhs7eg?si=GgcFR7dyzU3UZjC0',
-        {
-          url: 'https://www.youtube.com/embed/F8Er3sRjytE?si=bW2tIMi4cPU7XUku',
-          materials: [
-            {
-              title: 'Planilha Automática de Precificação',
-              url: 'https://docs.google.com/spreadsheets/d/11gM2mDHJ9WlYyZT6_2afi7tm6pPPmznJ/edit?gid=789276910#gid=789276910'
-            }
-          ]
-        }
+      {
+        url: 'https://www.youtube.com/embed/2HIywMhs7eg?si=GgcFR7dyzU3UZjC0',
+        title: 'Fundamentos da Precificação',
+        description: 'Como calcular o preço justo: custos, margem e posicionamento no mercado',
+        duration_min: 15
+      },
+      {
+        url: 'https://www.youtube.com/embed/F8Er3sRjytE?si=bW2tIMi4cPU7XUku',
+        title: 'Usando a Planilha Automática',
+        description: 'Um tour pela planilha que vai automatizar seus cálculos de preço.',
+        duration_min: 15,
+        materials: [
+          {
+            title: 'Planilha Automática de Precificação',
+            url: 'https://docs.google.com/spreadsheets/d/11gM2mDHJ9WlYyZT6_2afi7tm6pPPmznJ/edit?gid=789276910#gid=789276910'
+          }
+        ]
+      }
     ]
   },
   {
