@@ -18,13 +18,15 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {modules.map((mod) => {
             const hasPdf = mod.videos.some(v => typeof v !== 'string' && v.materials?.some(m => m.url.includes('pdf')));
+            const totalDuration = mod.videos.reduce((acc, v) => acc + (typeof v === 'string' ? 0 : v.duration_min || 0), 0);
             const metadata = { 
               lessons: mod.videos.length, 
-              duration: mod.metadata?.duration || '0 min', 
+              duration: `${totalDuration} min`, 
               hasPdf: hasPdf 
             };
             if (mod.link === '/modules/meus-fornecedores' || mod.link === '/modules/apostilas-digitais') {
               metadata.lessons = 0;
+              metadata.duration = '0 min';
             }
             return <CourseCard key={mod.title} {...mod} metadata={metadata} />;
           })}
@@ -37,13 +39,15 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {bonuses.map((bonus) => {
             const hasPdf = bonus.videos.some(v => typeof v !== 'string' && v.materials?.some(m => m.url.includes('pdf')));
+            const totalDuration = bonus.videos.reduce((acc, v) => acc + (typeof v === 'string' ? 0 : v.duration_min || 0), 0);
             const metadata = { 
               lessons: bonus.videos.length, 
-              duration: bonus.metadata?.duration || '0 min', 
+              duration: `${totalDuration} min`,
               hasPdf: hasPdf 
             };
             if (bonus.link === '/bonus/grupo-vip-de-alunas') {
               metadata.lessons = 0;
+              metadata.duration = '0 min';
             }
             return <CourseCard key={bonus.title} {...bonus} metadata={metadata} isBonus />;
           })}
@@ -76,3 +80,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
