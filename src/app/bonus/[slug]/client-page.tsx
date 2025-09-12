@@ -1,11 +1,13 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { Bonus } from '@/lib/course-data';
 import Link from 'next/link';
 
 export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
+  const isVipModule = bonus.link.endsWith('grupo-vip-de-alunas');
+  const vipLockRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -106,11 +108,44 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
 
       $list?.removeEventListener('click', playHandler);
       $list?.addEventListener('click', playHandler);
+
+      // VIP Lock logic
+      if (isVipModule && vipLockRef.current) {
+        const vipSection = vipLockRef.current;
+
+        const copyButtons = vipSection.querySelectorAll<HTMLButtonElement>('[data-copy]');
+        copyButtons.forEach(btn => {
+            const originalText = btn.textContent;
+            const handleClick = () => {
+                const selector = btn.getAttribute('data-copy');
+                const sel = vipSection.querySelector<HTMLInputElement>(selector!);
+                if (sel) {
+                    sel.select();
+                    navigator.clipboard.writeText(sel.value || "");
+                    btn.textContent = '✅';
+                    setTimeout(() => { btn.textContent = originalText; }, 1500);
+                }
+            };
+            btn.addEventListener('click', handleClick);
+        });
+
+        const waButton = vipSection.querySelector<HTMLAnchorElement>('#vip-wa');
+        if (waButton) {
+            const whatsInput = vipSection.querySelector<HTMLInputElement>('#whats');
+            const phone = (whatsInput?.value || "").replace(/\D/g, '');
+            const msg = encodeURIComponent(
+                "Olá! Enviei o comprovante do PIX de R$ 10,00 para o Grupo VIP de Alunas. Pode liberar meu acesso?"
+            );
+            waButton.href = `https://wa.me/55${phone}?text=${msg}`;
+            waButton.target = "_blank";
+            waButton.rel = "noopener";
+        }
+      }
       
       window.history.scrollRestoration = 'manual';
       requestAnimationFrame(()=> window.scrollTo(0,0));
     }
-  }, [bonus]);
+  }, [bonus, isVipModule]);
 
   return (
     <>
@@ -171,6 +206,21 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           background:linear-gradient(180deg,#f1c76c,#d1a45a);color:#2b210f;text-decoration:none;border:1px solid rgba(0,0,0,.08); font-weight: 600;}
         .btn-primary:hover { background:linear-gradient(180deg,#e9bf61,#c89c52); }
         .back-btn-container { max-width:1050px;margin:16px auto;padding:0 16px; }
+
+        #vip-lock{max-width:860px;margin:12px auto}
+        .vip-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;margin:12px 0}
+        .vip-warn{background:#fff1f0;border-color:#fecaca}
+        .vip-green{background:#ecfdf5;border-color:#bbf7d0}
+        .vip-note{background:#fff8d6;border-color:#fde68a}
+        .vip-title{margin:0 0 8px}
+        .vip-blue{color:#1d4ed8}
+        .vip-field{margin:8px 0}
+        .vip-field label{display:block;font-weight:600;margin:0 0 6px}
+        .vip-input{display:flex;gap:8px}
+        .vip-input input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;background:#f8fafc;color:var(--ink)}
+        .vip-input button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;cursor:pointer}
+        .vip-btn{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:10px;
+          background:#16a34a;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.3px}
         
         @media (max-width:900px){
           .mod-hero h1{font-size:24px}
@@ -188,12 +238,61 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
       </header>
 
       <main className="mod-main">
-        <div>
-          <h2 className="mod-section">Aulas do Módulo</h2>
-          <section id="lessonsList" className="mod-stack">
-            {/* Aulas renderizadas via JS */}
-          </section>
-        </div>
+        {!isVipModule ? (
+          <div>
+            <h2 className="mod-section">Aulas do Módulo</h2>
+            <section id="lessonsList" className="mod-stack">
+              {/* Aulas renderizadas via JS */}
+            </section>
+          </div>
+        ) : (
+          <div ref={vipLockRef} id="vip-lock">
+            <div className="vip-card vip-warn">
+              <strong>⚠️ Acesso Bloqueado!</strong>
+              <p>Este bônus será liberado somente após a confirmação do pagamento da matrícula no valor único de <b>R$ 10,00</b>.</p>
+            </div>
+
+            <div className="vip-card">
+              <h3 className="vip-title vip-blue">💳 Faça o Pix agora:</h3>
+
+              <div className="vip-field">
+                <label>🔑 Chave Pix (CELULAR):</label>
+                <div className="vip-input">
+                  <input id="pix" value="(22) 99957-6954" readOnly />
+                  <button data-copy="#pix" aria-label="Copiar">📋</button>
+                </div>
+              </div>
+
+              <div className="vip-field">
+                <label>👤 Nome:</label>
+                <div className="vip-input"><input id="nome" value="PATRICK MOURA DE JESUS (Meu filho advogado)" readOnly /></div>
+              </div>
+
+              <div className="vip-field">
+                <label>🏦 Banco:</label>
+                <div className="vip-input"><input id="banco" value="Inter S.A" readOnly /></div>
+              </div>
+
+              <div className="vip-field">
+                <label>💲 Valor:</label>
+                <div className="vip-input"><input id="valor" value="R$ 10,00" readOnly /></div>
+              </div>
+            </div>
+
+            <div className="vip-card vip-green">
+              <h3>📨 Envie o comprovante no WhatsApp do suporte:</h3>
+              <div className="vip-input">
+                <input id="whats" value="(22) 99957-6954" readOnly />
+                <button data-copy="#whats" aria-label="Copiar">📋</button>
+              </div>
+              <a id="vip-wa" className="vip-btn">✅  CLIQUE AQUI PARA ENVIAR O COMPROVANTE  ✅</a>
+            </div>
+
+            <div className="vip-card vip-note">
+              <p>✅ <b>Já pagou e ainda está bloqueado?</b><br/>Sem problema! É só mandar o comprovante no número do suporte que colocamos você no grupo VIP de alunas. 💜</p>
+            </div>
+          </div>
+        )}
       </main>
 
       <aside className="mod-progress">
