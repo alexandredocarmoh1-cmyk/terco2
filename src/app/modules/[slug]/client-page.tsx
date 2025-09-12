@@ -204,9 +204,6 @@ export default function ModuleClientPage({ module }: { module: Module }) {
 
       $list?.removeEventListener('click', playHandler);
       $list?.addEventListener('click', playHandler);
-      
-      window.history.scrollRestoration = 'manual';
-      requestAnimationFrame(()=> window.scrollTo(0,0));
     }
   }, [module]);
 
@@ -305,5 +302,3 @@ export default function ModuleClientPage({ module }: { module: Module }) {
     </>
   );
 }
-
-    

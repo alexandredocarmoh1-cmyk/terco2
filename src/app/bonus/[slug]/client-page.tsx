@@ -143,9 +143,6 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
             waButton.rel = "noopener";
         }
       }
-      
-      window.history.scrollRestoration = 'manual';
-      requestAnimationFrame(()=> window.scrollTo(0,0));
     }
   }, [bonus, isVipModule]);
 
@@ -339,7 +336,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           <div ref={vipLockRef} id="vip-lock">
             <div className="vip-card vip-warn">
               <h2 className="title">
-                  <AlertTriangle className="h-6 w-6 text-amber-500 fill-current" />
+                  <AlertTriangle className="h-6 w-6" />
                   Acesso Bloqueado!
               </h2>
               <p>
