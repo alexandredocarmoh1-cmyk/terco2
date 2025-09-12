@@ -194,7 +194,7 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           max-width: 320px;
           margin: 42px auto; 
           padding:16px;border:1px solid var(--line);border-radius:14px;
-          background:#fff;display:flex; flex-direction: column; align-items:flex-start; gap:12px;
+          background:#fff;display:flex; flex-direction: column; align-items:center; gap:12px;
           text-align: center;
         }
         .mod-progress div {
@@ -339,7 +339,6 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           <div ref={vipLockRef} id="vip-lock">
             <div className="vip-card vip-warn">
               <h2 className="title">
-                  <AlertTriangle className="h-6 w-6" />
                   <AlertTriangle className="h-6 w-6 text-amber-500 fill-current" />
                   Acesso Bloqueado!
               </h2>
@@ -417,3 +416,6 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
 
 
 
+
+
+    
