@@ -37,8 +37,13 @@ export default function BonusPage({ params }: { params: { slug: string } }) {
 }
 
 export async function generateStaticParams() {
-  return bonuses.filter(b => b.videos && b.videos.length > 0).map(bonus => ({
-    slug: bonus.link.split('/').pop(),
+  return bonuses
+    .filter(b => b.link !== '#')
+    .map(bonus => ({
+      slug: bonus.link.split('/').pop(),
   }));
 }
 
+
+
+    

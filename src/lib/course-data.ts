@@ -277,7 +277,9 @@ export const bonuses: Bonus[] = [
     description: 'Acesso exclusivo no WhatsApp com suporte.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1EcjHndsEM64EmpLMV9isGrHZAdHWVTss',
     imageHint: 'community group',
-    link: '#',
+    link: '/bonus/grupo-vip-de-alunas',
     videos: []
   },
 ];
+
+    
