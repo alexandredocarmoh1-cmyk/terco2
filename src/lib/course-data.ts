@@ -246,20 +246,20 @@ export const bonuses: Bonus[] = [
     description: 'Planilha completa + guia simples para precificação.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1zN1B5xAXEjSxZgd9fQnODCdxjx6QIMI_',
     imageHint: 'pricing guide',
-    metadata: { lessons: 2, duration: '30 min', hasPdf: true },
+    metadata: { lessons: 2, duration: '28 min', hasPdf: true },
     link: '/bonus/como-precificar-suas-pecas',
     videos: [
       {
         url: 'https://www.youtube.com/embed/2HIywMhs7eg?si=GgcFR7dyzU3UZjC0',
         title: 'Fundamentos da Precificação',
         description: 'Como calcular o preço justo: custos, margem e posicionamento no mercado',
-        duration_min: 15
+        duration_min: 17
       },
       {
         url: 'https://www.youtube.com/embed/F8Er3sRjytE?si=bW2tIMi4cPU7XUku',
         title: 'Usando a Planilha Automática',
         description: 'Um tour pela planilha que vai automatizar seus cálculos de preço.',
-        duration_min: 15,
+        duration_min: 11,
         materials: [
           {
             title: 'Planilha Automática de Precificação',
