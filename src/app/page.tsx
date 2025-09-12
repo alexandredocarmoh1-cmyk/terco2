@@ -17,7 +17,7 @@ export default function Home() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {modules.map((mod) => {
-            const hasPdf = mod.metadata?.hasPdf ?? false;
+            const hasPdf = mod.videos.some(v => typeof v !== 'string' && v.materials?.some(m => m.url.includes('pdf')));
             const metadata = { 
               lessons: mod.videos.length, 
               duration: mod.metadata?.duration || '0 min', 
@@ -36,7 +36,7 @@ export default function Home() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {bonuses.map((bonus) => {
-            const hasPdf = bonus.metadata?.hasPdf ?? false;
+            const hasPdf = bonus.videos.some(v => typeof v !== 'string' && v.materials?.some(m => m.url.includes('pdf')));
             const metadata = { 
               lessons: bonus.videos.length, 
               duration: bonus.metadata?.duration || '0 min', 
@@ -60,7 +60,7 @@ export default function Home() {
                 Se você tiver qualquer dúvida sobre o curso, entre em contato com nosso suporte exclusivo para alunas.
               </p>
               <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#1EBE57] text-white font-bold px-8 py-6 text-base">
-                <a href="https://wa.me/SEUNUMERO?text=Olá! Vim do curso de Terços e preciso de ajuda." target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/5522999576954?text=Olá! Vim do curso de Terços e preciso de ajuda." target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="mr-2 h-5 w-5" /> Falar no WhatsApp
                 </a>
               </Button>
