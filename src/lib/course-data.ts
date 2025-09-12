@@ -42,7 +42,7 @@ export const modules: Module[] = [
     videos: ['dummy'] // Add a dummy video to force page generation
   },
   {
-    title: 'Materiais',
+    title: 'Escolhendo os Materiais',
     description: 'Escolhendo os materiais (fios, contas, alicates).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1RO-AUgJckPzrd3EddcahJri9rX-Wtaur',
     imageHint: 'craft supplies',
@@ -57,7 +57,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Infantil',
+    title: 'Terço Infantil',
     description: 'Modelos leves para crianças.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1t1fueQK3k58_JngcPx6JzNeo1OpivaPg',
     imageHint: 'children crafts',
@@ -82,7 +82,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Com Nome',
+    title: 'Terço com Nome',
     description: 'Personalização com nomes (alfabeto, montagem).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1H1TjyD62Dxv1jdXHHWYthXAgmp1yQgD-',
     imageHint: 'personalized names',
@@ -112,7 +112,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Entremeio',
+    title: 'Terço sem Entremeio',
     description: 'Variedades e composições com entremeios.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=10_YQwMjUydQ3vuZpJW94cPInO2ND7yr9',
     imageHint: 'bead spacers',
@@ -137,7 +137,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Trançado',
+    title: 'Terço Trançado',
     description: 'Técnica de trança e finalização.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1j0AIvaf978ipE1yhg-lOSNIca4_9JVCm',
     imageHint: 'braiding technique',
@@ -167,7 +167,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Casal',
+    title: 'Terço Modelo Casal',
     description: 'Conjuntos combinando (ele/ela).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=14z3O_OORnQtvsoqVf99txm4B3FPUzD_j',
     imageHint: 'couples set',
@@ -192,7 +192,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Pérolas',
+    title: 'Terço de Pérolas com Fio Nylon',
     description: 'Terço de pérolas com fio nylon.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1_CXPZ32kzA-r3qtzxnrrjLNrcYiAP0r_',
     imageHint: 'pearl rosary',
@@ -237,7 +237,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Nó Franciscano',
+    title: 'Técnica nó Franciscano',
     description: 'Passo a passo do nó tradicional.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1op9eRPgaTwycDMUAICXbBrOhOJ5_K-BK',
     imageHint: 'franciscan knot',
@@ -252,7 +252,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Noiva',
+    title: 'Terço para Noiva Contra Pinos',
     description: 'Modelos especiais para noivas.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1rSkFNBEe8ukBUo95zNYfyKKJJ5fDAAmQ',
     imageHint: 'bridal rosary',
@@ -277,7 +277,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Devocional',
+    title: 'Terço Devocional',
     description: 'Terços temáticos e cores litúrgicas.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1Yhh_h0VmJCFSJQXzNrY4wEtdqf-4xxot',
     imageHint: 'devotional themes',
@@ -302,7 +302,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Pulseira',
+    title: 'Terço Pulseira',
     description: 'Terço de pulso (ajuste e travas).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1WachP1o4pYv_GmVjYUzgN4f2hvJJszWQ',
     imageHint: 'rosary bracelet',
@@ -332,7 +332,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Carro',
+    title: 'Modelo para Carro',
     description: 'Modelos para retrovisor (segurança e medidas).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=18DCzAujGjNhGrWH84AGT_lB5AiOsKmnw',
     imageHint: 'car rosary',
@@ -357,7 +357,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Lembrancinha',
+    title: 'Modelo de Lembrancinha',
     description: 'Produção em volume (batizado, primeira comunhão).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1efziHYEAy-HfNQeV1jH9najZ87iRD5Q1',
     imageHint: 'party favors',
@@ -377,7 +377,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Chaveiro',
+    title: 'Modelo Chaveiro',
     description: 'Mini terços/decenários para chaveiro.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1THiKqIHF3jtUqWfb1xJ36xiuRBCTOfle',
     imageHint: 'keychain rosary',
@@ -397,7 +397,7 @@ export const modules: Module[] = [
     ]
   },
   {
-    title: 'Celular',
+    title: 'Modelo Strap Celular',
     description: 'Modelo Strap Celular (fixação e acabamento).',
     imageSrc: 'https://drive.google.com/uc?export=view&id=13xlM_nj6sSQHjjDybBKDKqZZZPRq8F5e',
     imageHint: 'phone strap',
@@ -505,4 +505,5 @@ export const bonuses: Bonus[] = [
     metadata: { hasPdf: false, lessons: 0, duration: '0 min' },
   },
 ];
+
 
