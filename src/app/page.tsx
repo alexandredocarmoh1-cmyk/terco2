@@ -17,7 +17,12 @@ export default function Home() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {modules.map((mod) => {
-            const metadata = mod.metadata ? { ...mod.metadata, lessons: mod.videos.length } : { lessons: mod.videos.length, duration: '0 min', hasPdf: false };
+            const hasPdf = mod.metadata?.hasPdf ?? false;
+            const metadata = { 
+              lessons: mod.videos.length, 
+              duration: mod.metadata?.duration || '0 min', 
+              hasPdf: hasPdf 
+            };
             if (mod.link === '/modules/meus-fornecedores' || mod.link === '/modules/apostilas-digitais') {
               metadata.lessons = 0;
             }
@@ -31,7 +36,12 @@ export default function Home() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {bonuses.map((bonus) => {
-            const metadata = bonus.metadata ? { ...bonus.metadata, lessons: bonus.videos.length } : { lessons: bonus.videos.length, duration: '0 min', hasPdf: false };
+            const hasPdf = bonus.metadata?.hasPdf ?? false;
+            const metadata = { 
+              lessons: bonus.videos.length, 
+              duration: bonus.metadata?.duration || '0 min', 
+              hasPdf: hasPdf 
+            };
             if (bonus.link === '/bonus/grupo-vip-de-alunas') {
               metadata.lessons = 0;
             }
