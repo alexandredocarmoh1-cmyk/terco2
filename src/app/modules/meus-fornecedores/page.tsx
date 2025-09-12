@@ -140,6 +140,23 @@ export default function MeusFornecedoresPage() {
         .btn.ig{background:#8a3ab9;border-color:#8a3ab9;color:#fff}
         .badge{position:absolute;top:10px;right:10px;background:#fde68a;color:#7c5b13;font-weight:700;padding:4px 8px;border-radius:999px;font-size:12px}
         .back-btn-container { max-width:1050px;margin:16px auto;padding:0 16px; }
+        .mod-progress{
+          max-width: 320px;
+          margin: 42px auto; 
+          padding:16px;border:1px solid var(--line);border-radius:14px;
+          background:#fff;display:flex; flex-direction: column; align-items:flex-start; gap:12px;
+          text-align: center;
+        }
+        .mod-progress div {
+          width: 100%;
+        }
+        .mod-progress strong { font-family: 'Poppins', sans-serif; }
+        .mod-progress .btn-primary {
+          margin: 0 auto;
+        }
+        .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;
+          background:linear-gradient(180deg,#f1c76c,#d1a45a);color:#2b210f;text-decoration:none;border:1px solid rgba(0,0,0,.08); font-weight: 600;}
+        .btn-primary:hover { background:linear-gradient(180deg,#e9bf61,#c89c52); }
       `}</style>
       
       <div className="back-btn-container">
@@ -204,6 +221,14 @@ export default function MeusFornecedoresPage() {
           }) : <div className="small">Nenhum fornecedor encontrado.</div>}
         </section>
       </main>
+
+       <aside className="mod-progress">
+        <div>
+          <strong>Parabéns pelo progresso! 🎉</strong>
+          <p className="text-sm text-muted-foreground mt-1">Continue sua jornada explorando outros módulos disponíveis.</p>
+        </div>
+        <Link href="/" className="btn-primary">Ver Todos os Módulos</Link>
+      </aside>
       
       <footer className="bg-accent text-accent-foreground py-4 mt-16">
         <div className="container mx-auto text-center text-sm">
