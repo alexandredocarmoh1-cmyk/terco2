@@ -98,9 +98,8 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
                   </button>
                 </div>
                 <div class="lesson-body">
-                  <div class="meta"><span class="pill-aula">Aula ${i+1}</span> ${duration > 0 ? `<span>${duration} min</span>` : ''}</div>
                   <div class="title">${l.title||''}</div>
-                  ${l.description ? `<div class="desc">${l.description||''}</div>` : ''}
+                  <div class="meta">${duration > 0 ? `<span>${duration} min</span>` : ''}</div>
                   ${materialsHtml}
                 </div>
               </article>`;
@@ -197,9 +196,8 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
           background:rgba(255,255,255,.92);font-weight:700;cursor:pointer; font-size: 14px;
         }
         .lesson-body{padding:12px 14px}
-        .meta{display:flex;gap:10px;align-items:center;color:#6b7280;font-size:13px;margin-bottom:6px}
-        .meta .pill-aula { border:1px solid #ccc; padding: 2px 8px; border-radius: 999px; font-size: 12px;}
-        .title{font-weight:700}
+        .meta{display:flex;gap:10px;align-items:center;color:#6b7280;font-size:13px;margin-top:4px;}
+        .title{font-weight:700; margin-bottom: 6px;}
         .desc{font-size:14px;margin-top:4px;color:#374151}
         .pdf{margin-top:8px}
         .pdf a{font-weight:600; color: var(--amber); text-decoration: none;}
