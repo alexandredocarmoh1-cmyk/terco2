@@ -100,7 +100,7 @@ export const modules: Module[] = [
           duration_min: 10
         },
         {
-          url: 'https://www.youtube.com/embed/88TjXc2NJdQ?si=r659DOuXfSnhq_Uy',
+          url: 'https://www.youtube.com/embed/YLn7cOM5j9Q?si=B539zNgoa2si4yEx',
           title: 'Aula 3',
           duration_min: 8
         },
@@ -505,5 +505,6 @@ export const bonuses: Bonus[] = [
     metadata: { hasPdf: false, lessons: 0, duration: '0 min' },
   },
 ];
+
 
 
