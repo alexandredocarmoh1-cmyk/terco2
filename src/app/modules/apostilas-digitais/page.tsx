@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ChevronRight, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { useEffect } from 'react';
 
 
 const materiaisAulas = [
@@ -31,24 +32,96 @@ const outrosModelos = [
     { title: 'Rosário com Alfinetes', date: '15 de nov. de 2023', url: 'https://drive.google.com/file/d/1TdjNtYVS36AGdkAnnCp8ss5B2ZyQRFLw/view?usp=sharing' },
 ];
 
-const PdfListItem = ({ pdf }: { pdf: { title: string, date: string, url: string } }) => (
-    <a href={pdf.url} target="_blank" rel="noopener noreferrer" className="pdf-list-item">
-        <div className="flex items-center gap-4">
-            <div className="pdf-icon">
-                <FileText size={20} />
-            </div>
-            <div>
-                <p className="font-semibold text-gray-800 text-left">{pdf.title}</p>
-                <p className="text-sm text-gray-500">{pdf.date}</p>
-            </div>
-        </div>
-        <ChevronRight size={20} className="text-gray-400" />
-    </a>
-);
+type Pdf = { title: string; date: string; url: string };
 
+const PdfListItem = ({ pdf, onClick }: { pdf: Pdf; onClick: () => void }) => (
+    <li className="ap-item" onClick={onClick}>
+      <div className="ap-thumb">
+        <FileText size={28} />
+      </div>
+      <div className="ap-title">
+        <p>{pdf.title}</p>
+        <p className="ap-date">{pdf.date}</p>
+      </div>
+      <ChevronRight size={24} className="ap-arrow" />
+    </li>
+  );
+  
 
 export default function ApostilasDigitaisPage() {
   const module = modules.find(m => m.link === '/modules/apostilas-digitais');
+
+  useEffect(() => {
+    const pdfModal = document.getElementById('pdfModal') as HTMLDialogElement;
+    if (!pdfModal) return;
+
+    const pdfFrame = document.getElementById('pdfFrame') as HTMLIFrameElement;
+    const pdfOpen = document.getElementById('pdfOpen') as HTMLAnchorElement;
+    const pdfDown = document.getElementById('pdfDown') as HTMLAnchorElement;
+    const closeButton = pdfModal.querySelector('.ap-close') as HTMLButtonElement;
+
+    const toViewer = (u: string) => {
+        if (/drive\.google\.com\/file\/d\/([^/]+)/.test(u)) {
+            const id = u.match(/\/d\/([^/]+)/)![1];
+            return `https://drive.google.com/file/d/${id}/preview`;
+        }
+        if (u.endsWith('.pdf')) return `${u}#toolbar=0&view=FitH`;
+        return u;
+    };
+
+    const handleItemClick = (pdf: Pdf) => {
+        return () => {
+            const url = toViewer(pdf.url);
+            pdfFrame.src = url;
+            pdfOpen.href = url.replace("#toolbar=0","");
+            pdfDown.href = pdf.url;
+            pdfModal.showModal();
+        };
+    };
+
+    const setupList = (listId: string, pdfs: Pdf[]) => {
+        const listElement = document.getElementById(listId);
+        if (listElement) {
+            pdfs.forEach(pdf => {
+                const itemContainer = document.createElement('div');
+                listElement.appendChild(itemContainer);
+
+                const item = <PdfListItem pdf={pdf} onClick={handleItemClick(pdf)} />;
+                
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = `
+                    <li class="ap-item">
+                        <div class="ap-thumb"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
+                        <div class="ap-title">
+                            <p>${pdf.title}</p>
+                            <p class="ap-date">${pdf.date}</p>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ap-arrow"><polyline points="9 18 15 12 9 6"/></svg>
+                    </li>`;
+                
+                const li = tempDiv.firstElementChild!;
+                li.addEventListener('click', handleItemClick(pdf));
+                listElement.appendChild(li);
+            });
+        }
+    };
+    
+    // Clear lists before setting up to prevent duplicates on re-render
+    const list1 = document.getElementById('materiais-aulas-list');
+    const list2 = document.getElementById('outros-modelos-list');
+    if (list1) list1.innerHTML = '';
+    if (list2) list2.innerHTML = '';
+
+    setupList('materiais-aulas-list', materiaisAulas);
+    setupList('outros-modelos-list', outrosModelos);
+
+    const closeModal = () => pdfModal.close();
+    closeButton.onclick = closeModal;
+    pdfModal.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    pdfModal.addEventListener('click', (e) => {
+        if (e.target === pdfModal) closeModal();
+    });
+  }, []);
 
   if (!module) {
     notFound();
@@ -70,34 +143,16 @@ export default function ApostilasDigitaisPage() {
         .mod-sub{margin:0 0 8px;opacity:.95}
         .pdf-section { margin-bottom: 2.5rem; }
         .pdf-section h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; font-family: 'Poppins', sans-serif;}
-        .pdf-list { display: flex; flex-direction: column; gap: 0.75rem; }
-        .pdf-list-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background-color: white;
-            padding: 1rem;
-            border-radius: 0.75rem;
-            border: 1px solid #e5e7eb;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .pdf-list-item:hover {
-            border-color: #D2A85C;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transform: translateY(-2px);
-        }
-        .pdf-icon {
-            flex-shrink: 0;
-            width: 44px;
-            height: 44px;
-            border-radius: 0.5rem;
-            background-color: #fee2e2;
-            color: #ef4444;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        
+        .ap-list { display: flex; flex-direction: column; gap: 10px; padding-left: 0; list-style: none; }
+        .ap-item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; cursor: pointer; transition: all 0.2s; }
+        .ap-item:hover { border-color: #D2A85C; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transform: translateY(-2px); }
+        .ap-thumb { width: 56px; height: 72px; object-fit: cover; border-radius: 8px; background: #f3f4f6; display: flex; align-items: center; justify-content: center; color: #9ca3af; flex-shrink: 0; }
+        .ap-title { flex: 1; font-weight: 600; color: #1f2937; }
+        .ap-title p { margin: 0; }
+        .ap-date { font-size: 0.875rem; color: #6b7280; font-weight: 400; margin-top: 4px; }
+        .ap-arrow { font-size: 20px; opacity: .6; color: #9ca3af; }
+
         .mod-progress{
           max-width: 320px;
           margin: 42px auto; 
@@ -115,6 +170,16 @@ export default function ApostilasDigitaisPage() {
         .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;
           background:linear-gradient(180deg,#f1c76c,#d1a45a);color:#2b210f;text-decoration:none;border:1px solid rgba(0,0,0,.08); font-weight: 600;}
         .btn-primary:hover { background:linear-gradient(180deg,#e9bf61,#c89c52); }
+
+        /* Modal Styles */
+        .ap-modal::backdrop { background: rgba(0,0,0,.5); }
+        .ap-modal { max-width: min(100vw, 900px); width: 96vw; border: 0; border-radius: 16px; padding: 0; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+        .ap-modal-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+        .ap-close { align-self: flex-end; font-size: 22px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+        .ap-actions { display: flex; gap: 10px; justify-content: center; }
+        .ap-btn { padding: 10px 14px; border: 1px solid #e5e7eb; border-radius: 10px; text-decoration: none; color: #374151; background: #fff; transition: background-color 0.2s; }
+        .ap-btn:hover { background: #f3f4f6; }
+
       `}</style>
       
       <div className="back-btn-container" style={{maxWidth: '800px', margin: '16px auto', padding: '0 16px'}}>
@@ -136,18 +201,29 @@ export default function ApostilasDigitaisPage() {
       <main className="mod-wrap px-4 py-8">
         <div className="pdf-section">
             <h2>Materiais das Aulas</h2>
-            <div className="pdf-list">
-                {materiaisAulas.map(pdf => <PdfListItem key={pdf.title} pdf={pdf} />)}
-            </div>
+            <ul id="materiais-aulas-list" className="ap-list">
+                {/* Items will be rendered by script */}
+            </ul>
         </div>
 
          <div className="pdf-section">
             <h2>Outros Modelos de Terços</h2>
-            <div className="pdf-list">
-                {outrosModelos.map(pdf => <PdfListItem key={pdf.title} pdf={pdf} />)}
-            </div>
+            <ul id="outros-modelos-list" className="ap-list">
+                {/* Items will be rendered by script */}
+            </ul>
         </div>
       </main>
+
+      <dialog id="pdfModal" className="ap-modal" aria-label="Visualizar apostila">
+        <div className="ap-modal-body">
+          <button className="ap-close" aria-label="Fechar">×</button>
+          <iframe id="pdfFrame" style={{width:'100%', aspectRatio:'3/4', border:0, borderRadius:'12px'}} allow="fullscreen"></iframe>
+          <div className="ap-actions">
+            <a id="pdfOpen" target="_blank" rel="noopener" className="ap-btn">Abrir em nova aba</a>
+            <a id="pdfDown" download className="ap-btn">Baixar PDF</a>
+          </div>
+        </div>
+      </dialog>
 
       <aside className="mod-progress">
         <div>
@@ -164,4 +240,5 @@ export default function ApostilasDigitaisPage() {
       </footer>
     </>
   );
-}
+
+    
