@@ -1,11 +1,28 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { Inter, Poppins } from 'next/font/google';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Rosarium Portal',
   description: 'Área de Membros do Curso Completo de Terços e Rosários',
 };
+
+const fontInter = Inter({
+  subsets: ['latin'],
+  variable: '--font-body',
+  weight: ['400', '700'],
+  display: 'swap',
+});
+
+const fontPoppins = Poppins({
+  subsets: ['latin'],
+  variable: '--font-headline',
+  weight: '700',
+  display: 'swap',
+});
+
 
 export default function RootLayout({
   children,
@@ -13,11 +30,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={cn(fontInter.variable, fontPoppins.variable)}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@700&display=swap" rel="stylesheet" />
+        
       </head>
       <body className="font-body antialiased">
         {children}
