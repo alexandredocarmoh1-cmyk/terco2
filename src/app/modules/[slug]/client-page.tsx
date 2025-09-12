@@ -5,6 +5,104 @@ import { useEffect } from 'react';
 import type { Module } from '@/lib/course-data';
 import Link from 'next/link';
 
+function MaterialsSection() {
+  return (
+    <>
+      <section id="materials-box">
+        <div className="mat-card">
+          <h3>🧾 Lista de materiais indispensáveis para execução:</h3>
+          <div className="pill-grid">
+            <span className="pill p-rose">🧷 Tesoura</span>
+            <span className="pill p-blue">🔪 Alicate de corte</span>
+            <span className="pill p-orange">🔥 Isqueiro</span>
+            <span className="pill p-mint">🗜️ Alicate bico redondo</span>
+            <span className="pill p-pink">🧪 Canudinho</span>
+            <span className="pill p-lilac">📏 Régua ou fita métrica</span>
+          </div>
+          <div className="tip">💡 <strong>Dica:</strong> Indicamos comprar um kit de alicates de biju; você encontra facilmente na internet kits com 3 alicates.</div>
+        </div>
+
+        <div className="mat-card">
+          <h3>🧰 Itens para montagem das peças em si:</h3>
+          <div className="cols">
+            <div>
+              <h4>🧵 Fios e fitas</h4>
+              <ul>
+                <li>Fio encerado de boa qualidade</li>
+                <li>Fio de cetim ou rabo de rato</li>
+                <li>Fio nylon torcido</li>
+              </ul>
+
+              <h4>✝️ Cruzes e entremeios</h4>
+              <ul>
+                <li>Cruzes de tamanho e cor variadas</li>
+                <li>Cruzes para montagem</li>
+                <li>Entremeios</li>
+              </ul>
+
+              <h4>📿 Contas e pérolas</h4>
+              <ul>
+                <li>Contas, miçangas e pérolas variadas</li>
+                <li>Contas com detalhes especiais (cruz, santo)</li>
+                <li>Tamanhos para diferentes fios</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>🧷 Acessórios da montagem</h4>
+              <ul>
+                <li>Argolas em metal inox</li>
+                <li>Fechos e presilhas</li>
+                <li>Fecho lagosta</li>
+              </ul>
+
+              <h4>🎁 Embalagens</h4>
+              <ul>
+                <li>Saquinhos de organza ou veludo</li>
+                <li>Caixinhas para presente</li>
+                <li>Etiquetas para personalização</li>
+              </ul>
+
+              <h4>🛒 Onde comprar?</h4>
+              <ul>
+                <li>Confira nossa lista de fornecedores</li>
+                <li>Links atualizados no módulo</li>
+                <li>Dicas de onde encontrar</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="cta">
+            <Link className="btn-primary" href="/modules/meus-fornecedores">Ver Fornecedores</Link>
+          </div>
+        </div>
+      </section>
+      <style>{`
+        .mat-card{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:18px;margin:16px 0}
+        .mat-card h3{margin:0 0 12px;font-size:18px}
+        .pill-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+        .pill{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;font-weight:600}
+        .p-rose{background:#fde2e4}
+        .p-blue{background:#e4f0ff}
+        .p-orange{background:#ffe7d1}
+        .p-mint{background:#e6faea}
+        .p-pink{background:#f7e7f5}
+        .p-lilac{background:#efe7ff}
+        .tip{margin-top:6px;background:#fff5c2;border:1px solid #f5e197;border-radius:12px;padding:10px 12px;color:#7c6515}
+        .cols{display:grid;grid-template-columns:1fr;gap:16px}
+        .cols h4{margin:8px 0 6px;font-size:16px}
+        .cols ul{margin:0 0 10px 18px;color:var(--muted,#64748b)}
+        .cta{display:flex;justify-content:center;margin-top:6px}
+        .cta > .btn-primary { font-weight: 700; }
+        @media(min-width:900px){
+          .pill-grid{grid-template-columns:1fr 1fr}
+          .cols{grid-template-columns:1fr 1fr}
+        }
+      `}</style>
+    </>
+  );
+}
+
 export default function ModuleClientPage({ module }: { module: Module }) {
   
   useEffect(() => {
@@ -194,6 +292,7 @@ export default function ModuleClientPage({ module }: { module: Module }) {
             {/* Aulas renderizadas via JS */}
           </section>
         </div>
+        {module.link === '/modules/materiais' && <MaterialsSection />}
       </main>
       
       <aside className="mod-progress">
@@ -206,3 +305,5 @@ export default function ModuleClientPage({ module }: { module: Module }) {
     </>
   );
 }
+
+    
