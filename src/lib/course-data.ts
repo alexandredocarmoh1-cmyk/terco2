@@ -32,9 +32,9 @@ export const modules: Module[] = [
     description: 'Central de apostilas para download em PDF.',
     imageSrc: 'https://drive.google.com/uc?export=view&id=1M_RBasuWrsh6g1p7b_IQ2jMILFdNNezx',
     imageHint: 'digital books',
-    metadata: { lessons: 1, duration: '5 min', hasPdf: true },
-    link: '#',
-    videos: []
+    metadata: { lessons: 0, duration: '0 min', hasPdf: true },
+    link: '/modules/apostilas-digitais',
+    videos: ['dummy'] // Add a dummy video to force page generation
   },
   {
     title: 'Materiais',
@@ -278,8 +278,6 @@ export const bonuses: Bonus[] = [
     imageSrc: 'https://drive.google.com/uc?export=view&id=1EcjHndsEM64EmpLMV9isGrHZAdHWVTss',
     imageHint: 'community group',
     link: '/bonus/grupo-vip-de-alunas',
-    videos: []
+    videos: ['dummy'] // Add a dummy video to force page generation
   },
 ];
-
-    

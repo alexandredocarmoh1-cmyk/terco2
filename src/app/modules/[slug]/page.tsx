@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/button';
 import ModuleClientPage from './client-page';
 
 export default function ModulePage({ params }: { params: { slug: string } }) {
-  if (params.slug === 'meus-fornecedores') {
-    redirect('/modules/meus-fornecedores');
+  if (params.slug === 'meus-fornecedores' || params.slug === 'apostilas-digitais') {
+    redirect(`/modules/${params.slug}`);
   }
   
   const module = modules.find(m => m.link === `/modules/${params.slug}`);
@@ -19,7 +19,7 @@ export default function ModulePage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-        <div className="back-btn-container" style={{maxWidth: '1050px', margin: '16px auto', padding: '0 16px'}}>
+        <div className="back-btn-container">
           <Button asChild variant="ghost">
             <Link href="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -40,7 +40,7 @@ export default function ModulePage({ params }: { params: { slug: string } }) {
 export async function generateStaticParams() {
   return modules
     .filter(m => m.videos && m.videos.length > 0)
-    .filter(m => m.link !== '/modules/meus-fornecedores') // Exclude the special page
+    .filter(m => !['/modules/meus-fornecedores', '/modules/apostilas-digitais'].includes(m.link)) // Exclude special pages
     .map(module => ({
       slug: module.link.split('/').pop(),
   }));
