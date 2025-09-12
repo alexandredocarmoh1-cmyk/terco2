@@ -21,7 +21,7 @@ export const modules: Module[] = [
   {
     title: 'Meus Fornecedores',
     description: 'Lista atualizada de materiais, contas e links essenciais.',
-    imageSrc: 'https://picsum.photos/seed/fornecedores/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1Hti2xMcnsLiejVtPcwtMYV8I8DdKC6Q5',
     imageHint: 'materials list',
     metadata: { lessons: 0, duration: '0 min', hasPdf: true },
     link: '/modules/meus-fornecedores',
@@ -30,7 +30,7 @@ export const modules: Module[] = [
   {
     title: 'Apostilas Digitais',
     description: 'Central de apostilas para download em PDF.',
-    imageSrc: 'https://picsum.photos/seed/apostilas/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1M_RBasuWrsh6g1p7b_IQ2jMILFdNNezx',
     imageHint: 'digital books',
     metadata: { lessons: 1, duration: '5 min', hasPdf: true },
     link: '#',
@@ -39,7 +39,7 @@ export const modules: Module[] = [
   {
     title: 'Materiais',
     description: 'Escolhendo os materiais (fios, contas, alicates).',
-    imageSrc: 'https://picsum.photos/seed/materiais/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1RO-AUgJckPzrd3EddcahJri9rX-Wtaur',
     imageHint: 'craft supplies',
     metadata: { lessons: 8, duration: '45 min', hasPdf: true },
     link: '/modules/materiais',
@@ -50,7 +50,7 @@ export const modules: Module[] = [
   {
     title: 'Infantil',
     description: 'Modelos leves para crianças.',
-    imageSrc: 'https://picsum.photos/seed/infantil/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1t1fueQK3k58_JngcPx6JzNeo1OpivaPg',
     imageHint: 'children crafts',
     metadata: { lessons: 5, duration: '30 min', hasPdf: false },
     link: '/modules/infantil',
@@ -63,7 +63,7 @@ export const modules: Module[] = [
   {
     title: 'Com Nome',
     description: 'Personalização com nomes (alfabeto, montagem).',
-    imageSrc: 'https://picsum.photos/seed/com-nome/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1H1TjyD62Dxv1jdXHHWYthXAgmp1yQgD-',
     imageHint: 'personalized names',
     metadata: { lessons: 6, duration: '40 min', hasPdf: true },
     link: '/modules/com-nome',
@@ -77,7 +77,7 @@ export const modules: Module[] = [
   {
     title: 'Entremeio',
     description: 'Variedades e composições com entremeios.',
-    imageSrc: 'https://picsum.photos/seed/entremeio/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=10_YQwMjUydQ3vuZpJW94cPInO2ND7yr9',
     imageHint: 'bead spacers',
     metadata: { lessons: 4, duration: '20 min', hasPdf: false },
     link: '/modules/entremeio',
@@ -90,7 +90,7 @@ export const modules: Module[] = [
   {
     title: 'Trançado',
     description: 'Técnica de trança e finalização.',
-    imageSrc: 'https://picsum.photos/seed/trancado/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1j0AIvaf978ipE1yhg-lOSNIca4_9JVCm',
     imageHint: 'braiding technique',
     metadata: { lessons: 7, duration: '50 min', hasPdf: true },
     link: '/modules/trancado',
@@ -104,7 +104,7 @@ export const modules: Module[] = [
   {
     title: 'Casal',
     description: 'Conjuntos combinando (ele/ela).',
-    imageSrc: 'https://picsum.photos/seed/casal/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=14z3O_OORnQtvsoqVf99txm4B3FPUzD_j',
     imageHint: 'couples set',
     metadata: { lessons: 4, duration: '35 min', hasPdf: false },
     link: '/modules/casal',
@@ -117,7 +117,7 @@ export const modules: Module[] = [
   {
     title: 'Pérolas',
     description: 'Terço de pérolas com fio nylon.',
-    imageSrc: 'https://picsum.photos/seed/perolas/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1_CXPZ32kzA-r3qtzxnrrjLNrcYiAP0r_',
     imageHint: 'pearl rosary',
     metadata: { lessons: 5, duration: '40 min', hasPdf: true },
     link: '/modules/perolas',
@@ -134,7 +134,7 @@ export const modules: Module[] = [
   {
     title: 'Nó Franciscano',
     description: 'Passo a passo do nó tradicional.',
-    imageSrc: 'https://picsum.photos/seed/no-franciscano/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1op9eRPgaTwycDMUAICXbBrOhOJ5_K-BK',
     imageHint: 'franciscan knot',
     metadata: { lessons: 8, duration: '60 min', hasPdf: true },
     link: '/modules/no-franciscano',
@@ -145,7 +145,7 @@ export const modules: Module[] = [
   {
     title: 'Noiva',
     description: 'Modelos especiais para noivas.',
-    imageSrc: 'https://picsum.photos/seed/noiva/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1rSkFNBEe8ukBUo95zNYfyKKJJ5fDAAmQ',
     imageHint: 'bridal rosary',
     metadata: { lessons: 6, duration: '55 min', hasPdf: false },
     link: '/modules/noiva',
@@ -158,7 +158,7 @@ export const modules: Module[] = [
   {
     title: 'Devocional',
     description: 'Terços temáticos e cores litúrgicas.',
-    imageSrc: 'https://picsum.photos/seed/devocional/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1Yhh_h0VmJCFSJQXzNrY4wEtdqf-4xxot',
     imageHint: 'devotional themes',
     metadata: { lessons: 9, duration: '70 min', hasPdf: true },
     link: '/modules/devocional',
@@ -171,7 +171,7 @@ export const modules: Module[] = [
   {
     title: 'Pulseira',
     description: 'Terço de pulso (ajuste e travas).',
-    imageSrc: 'https://picsum.photos/seed/pulseira/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1WachP1o4pYv_GmVjYUzgN4f2hvJJszWQ',
     imageHint: 'rosary bracelet',
     metadata: { lessons: 4, duration: '25 min', hasPdf: false },
     link: '/modules/pulseira',
@@ -185,7 +185,7 @@ export const modules: Module[] = [
   {
     title: 'Carro',
     description: 'Modelos para retrovisor (segurança e medidas).',
-    imageSrc: 'https://picsum.photos/seed/carro/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=18DCzAujGjNhGrWH84AGT_lB5AiOsKmnw',
     imageHint: 'car rosary',
     metadata: { lessons: 3, duration: '20 min', hasPdf: false },
     link: '/modules/carro',
@@ -198,7 +198,7 @@ export const modules: Module[] = [
   {
     title: 'Lembrancinha',
     description: 'Produção em volume (batizado, primeira comunhão).',
-    imageSrc: 'https://picsum.photos/seed/lembrancinha/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1efziHYEAy-HfNQeV1jH9najZ87iRD5Q1',
     imageHint: 'party favors',
     metadata: { lessons: 5, duration: '40 min', hasPdf: true },
     link: '/modules/lembrancinha',
@@ -210,7 +210,7 @@ export const modules: Module[] = [
   {
     title: 'Chaveiro',
     description: 'Mini terços/decenários para chaveiro.',
-    imageSrc: 'https://picsum.photos/seed/chaveiro/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1THiKqIHF3jtUqWfb1xJ36xiuRBCTOfle',
     imageHint: 'keychain rosary',
     metadata: { lessons: 3, duration: '15 min', hasPdf: false },
     link: '/modules/chaveiro',
@@ -222,7 +222,7 @@ export const modules: Module[] = [
   {
     title: 'Celular',
     description: 'Modelo Strap Celular (fixação e acabamento).',
-    imageSrc: 'https://picsum.photos/seed/celular/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=13xlM_nj6sSQHjjDybBKDKqZZZPRq8F5e',
     imageHint: 'phone strap',
     metadata: { lessons: 3, duration: '20 min', hasPdf: false },
     link: '/modules/celular',
@@ -238,7 +238,7 @@ export const bonuses: Bonus[] = [
   {
     title: 'Como Precificar suas Peças',
     description: 'Planilha completa + guia simples para precificação.',
-    imageSrc: 'https://picsum.photos/seed/precificar/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1zN1B5xAXEjSxZgd9fQnODCdxjx6QIMI_',
     imageHint: 'pricing guide',
     metadata: { lessons: 2, duration: '30 min', hasPdf: true },
     link: '/bonus/como-precificar-suas-pecas',
@@ -250,7 +250,7 @@ export const bonuses: Bonus[] = [
   {
     title: 'Como Tirar Fotos que Vendem',
     description: 'Luz, enquadramento e edição rápida.',
-    imageSrc: 'https://picsum.photos/seed/fotos/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1nEDwOcJqQdXtX2j2Hx21cDayueWYLKJv',
     imageHint: 'product photography',
     metadata: { lessons: 4, duration: '45 min', hasPdf: true },
     link: '/bonus/como-tirar-fotos-que-vendem',
@@ -275,7 +275,7 @@ export const bonuses: Bonus[] = [
   {
     title: 'Grupo VIP de Alunas',
     description: 'Acesso exclusivo no WhatsApp com suporte.',
-    imageSrc: 'https://picsum.photos/seed/grupo-vip/400/225',
+    imageSrc: 'https://drive.google.com/uc?export=view&id=1EcjHndsEM64EmpLMV9isGrHZAdHWVTss',
     imageHint: 'community group',
     link: '#',
     videos: []
