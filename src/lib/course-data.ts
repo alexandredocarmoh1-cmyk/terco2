@@ -91,22 +91,22 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/GL5CkSKpYh8?si=jyeqG2foAWXrj5hn',
-          title: 'Técnica de Montagem com Nome',
+          title: 'Aula 1: Materiais',
           duration_min: 12
         },
         {
           url: 'https://www.youtube.com/embed/88TjXc2NJdQ?si=c8zXgM6qBOnzQhQN',
-          title: 'Terço com Nome e Entremeio',
+          title: 'Aula 2',
           duration_min: 10
         },
         {
           url: 'https://www.youtube.com/embed/88TjXc2NJdQ?si=r659DOuXfSnhq_Uy',
-          title: 'Finalização e Acabamento',
+          title: 'Aula 3',
           duration_min: 8
         },
         {
           url: 'https://www.youtube.com/embed/G0akDlJCoT8?si=LMqAJ8EVs1oiz8r5',
-          title: 'Inspirações de Modelos',
+          title: 'Aula 4',
           duration_min: 10
         }
     ]
@@ -121,17 +121,17 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/0Vr9FoN2L2U?si=jvXkbMKQ5ZdaZrSv',
-          title: 'Tipos de Entremeio',
+          title: 'Aula 1: Materiais',
           duration_min: 7
         },
         {
           url: 'https://www.youtube.com/embed/eDUCm1xL93A?si=CKAuvPDgOrQ6UlbU',
-          title: 'Composição com Entremeios Grandes',
+          title: 'Aula 2',
           duration_min: 8
         },
         {
           url: 'https://www.youtube.com/embed/gK3SGmXSOEI?si=hNJ_xJcZ9TdS9a02',
-          title: 'Entremeio Duplo',
+          title: 'Aula 3',
           duration_min: 5
         }
     ]
@@ -146,22 +146,22 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/aIe9vsnyy0s?si=A6ZBZJwMY8jKusRV',
-          title: 'Introdução à Trança de Terços',
+          title: 'Aula 1: Materiais',
           duration_min: 12
         },
         {
           url: 'https://www.youtube.com/embed/sUWPaAl5a1k?si=GkgJXZcwS4OVbNan',
-          title: 'Trançado com Fio Encerado',
+          title: 'Aula 2',
           duration_min: 15
         },
         {
           url: 'https://www.youtube.com/embed/b4hNKdVFgmw?si=Ki89f6XQW-qaQSVs',
-          title: 'Acabamento do Terço Trançado',
+          title: 'Aula 3',
           duration_min: 13
         },
         {
           url: 'https://www.youtube.com/embed/Dx0MRPnbqP8?si=0ouada1A2o995V02',
-          title: 'Variações de Trançado',
+          title: 'Aula 4',
           duration_min: 10
         }
     ]
@@ -176,17 +176,17 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/No-Lg7xahzg?si=c8mGixTSmu5KHW6y',
-          title: 'Conceito de Terços para Casal',
+          title: 'Aula 1: Materiais',
           duration_min: 10
         },
         {
           url: 'https://www.youtube.com/embed/V1o_KFi1530?si=zXIT7_kr2pYCB_2U',
-          title: 'Montagem do Terço Masculino',
+          title: 'Aula 2',
           duration_min: 13
         },
         {
           url: 'https://www.youtube.com/embed/QxAe1kKL8WE?si=BSQEmJlYXtzdjTiv',
-          title: 'Montagem do Terço Feminino',
+          title: 'Aula 3',
           duration_min: 12
         }
     ]
@@ -201,37 +201,37 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/aMuyjh06fQ8?si=xG3QiZPouk7gr_XC',
-          title: 'Introdução ao Terço de Pérolas',
+          title: 'Aula 1: Materiais',
           duration_min: 5
         },
         {
           url: 'https://www.youtube.com/embed/j06vxsRogV4?si=dzMgxC7qTEPaAjsG',
-          title: 'Nó entre as Pérolas',
+          title: 'Aula 2',
           duration_min: 8
         },
         {
           url: 'https://www.youtube.com/embed/fLTLN9pu8nk?si=rqk8C8egq3XG1csE',
-          title: 'Montagem dos Mistérios',
+          title: 'Aula 3',
           duration_min: 7
         },
         {
           url: 'https://www.youtube.com/embed/nSohSIcbNpQ?si=udMm5le_mQqYgbuh',
-          title: 'União do Terço',
+          title: 'Aula 4',
           duration_min: 5
         },
         {
           url: 'https://www.youtube.com/embed/gOydeDwXqbo?si=gjq3oEx9DqdqDqbE',
-          title: 'Fixando o Entremeio',
+          title: 'Aula 5',
           duration_min: 5
         },
         {
           url: 'https://www.youtube.com/embed/ga94Tb7t9UQ?si=li84L_1LGirSeNqa',
-          title: 'Fixando a Cruz',
+          title: 'Aula 6',
           duration_min: 5
         },
         {
           url: 'https://www.youtube.com/embed/uY9WL1fx648?si=_HD_c4ZPPRvBVUD7',
-          title: 'Dicas de Acabamento',
+          title: 'Aula 7',
           duration_min: 5
         }
     ]
@@ -246,7 +246,7 @@ export const modules: Module[] = [
     videos: [
       {
         url: 'https://www.youtube.com/embed/kFs1NkEGyts?si=TgDtLcuGTmqZsMlS',
-        title: 'Dominando o Nó Franciscano',
+        title: 'Nó Franciscano Passo a Passo',
         duration_min: 60
       }
     ]
@@ -261,17 +261,17 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/W5okZR8SQhk?si=lY4Go_ZoaKNiUbtW',
-          title: 'Terço de Noiva Clássico',
+          title: 'Aula 1: Materiais',
           duration_min: 20
         },
         {
           url: 'https://www.youtube.com/embed/m0--YA4mi7Q?si=1hsEPGvN3eQ2mPUO',
-          title: 'Modelo com Detalhes em Prata',
+          title: 'Aula 2',
           duration_min: 18
         },
         {
           url: 'https://www.youtube.com/embed/TluusZc0ugw?si=zI14xvXXC9O189xD',
-          title: 'Terço Buquê',
+          title: 'Aula 3',
           duration_min: 17
         }
     ]
@@ -286,17 +286,17 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/8xafqNrwGj8?si=mblXBEgrmIAk7AnM',
-          title: 'Terço de São Miguel Arcanjo',
+          title: 'Aula 1',
           duration_min: 25
         },
         {
           url: 'https://www.youtube.com/embed/NGQtOyA6Qh4?si=jQ03ZgbmZYxkYvT-',
-          title: 'Terço das Santas Chagas',
+          title: 'Aula 2',
           duration_min: 25
         },
         {
           url: 'https://www.youtube.com/embed/iavE1iX-Kls?si=JqsJ5LN5B7d0VA8o',
-          title: 'As Cores Litúrgicas',
+          title: 'Aula 3',
           duration_min: 20
         }
     ]
@@ -311,22 +311,22 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/iakuZwByd6k?si=hPCv2FAG3_ooyJkv',
-          title: 'Pulseira com Fecho Ajustável',
+          title: 'Aula 1',
           duration_min: 7
         },
         {
           url: 'https://www.youtube.com/embed/xyRJn4VjFuY?si=bOxUXjK04ZzdLcMU',
-          title: 'Modelo com Fio de Silicone',
+          title: 'Aula 2',
           duration_min: 6
         },
         {
           url: 'https://www.youtube.com/embed/DyVTWh0-1tE?si=EIABSECGQBboQUhj',
-          title: 'Pulseira com Berloques',
+          title: 'Aula 3',
           duration_min: 7
         },
         {
           url: 'https://www.youtube.com/embed/WbB4-2VTA50?si=wQ5TU3Kj4j1lhIax',
-          title: 'Acabamento com Terminais',
+          title: 'Aula 4',
           duration_min: 5
         }
     ]
@@ -341,17 +341,17 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/MMJfVLtmZ0k?si=MV3GqCWnXbz1q_2W',
-          title: 'Dezena para Retrovisor',
+          title: 'Aula 1: Materiais',
           duration_min: 8
         },
         {
           url: 'https://www.youtube.com/embed/73xEM4c4fNA?si=VxCJa2_eUhBIDfRl',
-          title: 'Modelo com Fecho de Imã',
+          title: 'Aula 2',
           duration_min: 7
         },
         {
           url: 'https://www.youtube.com/embed/2ne2mnv3iEY?si=gkas_QrUfwjjcKbL',
-          title: 'Dicas de Segurança e Materiais',
+          title: 'Aula 3',
           duration_min: 5
         }
     ]
@@ -366,12 +366,12 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/fmT1grLrxaI?si=8lYT4Ueup1-letSs',
-          title: 'Mini Terços para Lembrancinha',
+          title: 'Aula 1: Materiais',
           duration_min: 22
         },
         {
           url: 'https://www.youtube.com/embed/UoEcpTDfveo?si=QlMXQYsWlkoac_wC',
-          title: 'Embalagens Criativas',
+          title: 'Aula 2',
           duration_min: 18
         }
     ]
@@ -386,12 +386,12 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/l--F_27lM7U?si=6BFZjNekPdTc02Ug',
-          title: 'Chaveiro de Dezena Simples',
+          title: 'Aula 1: Materiais',
           duration_min: 7
         },
         {
           url: 'https://www.youtube.com/embed/BJkIpUX8rcM?si=et6FtdNJgDTNpqZB',
-          title: 'Chaveiro com Nome',
+          title: 'Aula 2',
           duration_min: 8
         }
     ]
@@ -406,17 +406,17 @@ export const modules: Module[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/_PNl2uYoYfw?si=zXvVpPVydnf8TiwX',
-          title: 'Strap de Celular Básico',
+          title: 'Aula 1: Materiais',
           duration_min: 8
         },
         {
           url: 'https://www.youtube.com/embed/2ztIXGstRz8?si=zx1Z-Fm8oXr9WLEX',
-          title: 'Strap com Nome e Pingentes',
+          title: 'Aula 2',
           duration_min: 7
         },
         {
           url: 'https://www.youtube.com/embed/YL4aJjGSJ0U?si=Zs1xVrXZCYMkFYU9',
-          title: 'Nó de Fixação Seguro',
+          title: 'Aula 3',
           duration_min: 5
         }
     ]
@@ -434,12 +434,12 @@ export const bonuses: Bonus[] = [
     videos: [
       {
         url: 'https://www.youtube.com/embed/2HIywMhs7eg?si=GgcFR7dyzU3UZjC0',
-        title: 'Fundamentos da Precificação',
+        title: 'Aula 1: Como Precificar seu Artesanato',
         duration_min: 17
       },
       {
         url: 'https://www.youtube.com/embed/F8Er3sRjytE?si=bW2tIMi4cPU7XUku',
-        title: 'Usando a Planilha Automática',
+        title: 'Aula 2: Como usar a Planilha Automática de Precificação',
         duration_min: 11,
         materials: [
           {
@@ -460,7 +460,7 @@ export const bonuses: Bonus[] = [
     videos: [
       {
         url: 'https://www.youtube.com/embed/IdpCbWQjRi8?si=o5b8DuIMoA7ZHByE',
-        title: 'Fotografia de Produtos com o Celular',
+        title: 'Aula 1: Como Criar um Cenário para Fotografar',
         duration_min: 45
       }
     ]
@@ -475,22 +475,22 @@ export const bonuses: Bonus[] = [
     videos: [
         {
           url: 'https://www.youtube.com/embed/lxlPFel08Kk?si=fM_p4kLyMLQXXZ7S',
-          title: 'Embalagem Econômica e Charmosa',
+          title: 'Aula 1: Embalagem Saquinho de Kraft',
           duration_min: 7
         },
         {
           url: 'https://www.youtube.com/embed/LRxDDDIzjB8?si=xZpXBugb4jt7lGxV',
-          title: 'Caixinhas para Presente',
+          title: 'Aula 2: Como Fazer Embalagem do Zero de Papelão',
           duration_min: 6
         },
         {
           url: 'https://www.youtube.com/embed/TQYnotsL3Ps?si=7exL4uUdSnPzrfBn',
-          title: 'Saquinhos de Organza e Veludo',
+          title: 'Aula 3: Modelo de Embalagem para Envio e Entrega Física',
           duration_min: 6
         },
         {
           url: 'https://www.youtube.com/embed/gBus90pqTjU?si=2SbT4hbE0pkWj6En',
-          title: 'Etiquetas e Tags Personalizadas',
+          title: 'Aula 4: Embalagem Sacola de TNT',
           duration_min: 6
         }
     ]
@@ -505,3 +505,4 @@ export const bonuses: Bonus[] = [
     metadata: { hasPdf: false, lessons: 0, duration: '0 min' },
   },
 ];
+
