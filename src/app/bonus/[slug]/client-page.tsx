@@ -133,9 +133,6 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
         .mod-metrics .pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:999px}
 
         .mod-main{max-width:1050px;margin:16px auto;padding:0 16px; display: grid; grid-template-columns: 1fr; gap: 24px; }
-        @media (min-width: 768px) {
-          .mod-main { grid-template-columns: 1fr 300px; }
-        }
 
         .mod-section{font-size:18px;margin:10px 0 12px; font-family: 'Poppins', sans-serif;}
         .mod-stack{display:flex;flex-direction:column;gap:16px}
@@ -157,11 +154,19 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
         .pdf a:hover { text-decoration: underline; }
 
         .mod-progress{
-          margin-top: 42px; padding:16px;border:1px solid var(--line);border-radius:14px;
+          max-width: 320px;
+          margin: 42px auto; 
+          padding:16px;border:1px solid var(--line);border-radius:14px;
           background:#fff;display:flex; flex-direction: column; align-items:flex-start; gap:12px;
-          align-self: start;
+          text-align: center;
+        }
+        .mod-progress div {
+          width: 100%;
         }
         .mod-progress strong { font-family: 'Poppins', sans-serif; }
+        .mod-progress .btn-primary {
+          margin: 0 auto;
+        }
         .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;
           background:linear-gradient(180deg,#f1c76c,#d1a45a);color:#2b210f;text-decoration:none;border:1px solid rgba(0,0,0,.08); font-weight: 600;}
         .btn-primary:hover { background:linear-gradient(180deg,#e9bf61,#c89c52); }
@@ -169,10 +174,6 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
         
         @media (max-width:900px){
           .mod-hero h1{font-size:24px}
-        }
-        @media (max-width: 767px) {
-          .mod-main { grid-template-columns: 1fr; }
-          .mod-progress { order: -1; margin-top: 10px; }
         }
       `}</style>
       
@@ -193,14 +194,15 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
             {/* Aulas renderizadas via JS */}
           </section>
         </div>
-        <aside className="mod-progress">
-          <div>
-            <strong>Parabéns pelo progresso! 🎉</strong>
-            <p className="text-sm text-muted-foreground mt-1">Continue sua jornada explorando outros módulos disponíveis.</p>
-          </div>
-          <Link href="/" className="btn-primary">Ver Todos os Módulos</Link>
-        </aside>
       </main>
+
+      <aside className="mod-progress">
+        <div>
+          <strong>Parabéns pelo progresso! 🎉</strong>
+          <p className="text-sm text-muted-foreground mt-1">Continue sua jornada explorando outros módulos disponíveis.</p>
+        </div>
+        <Link href="/" className="btn-primary">Ver Todos os Módulos</Link>
+      </aside>
     </>
   );
 }
