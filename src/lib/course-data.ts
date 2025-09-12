@@ -248,7 +248,7 @@ export const bonuses: Bonus[] = [
           url: 'https://www.youtube.com/embed/F8Er3sRjytE?si=bW2tIMi4cPU7XUku',
           materials: [
             {
-              title: 'Planilha de Precificação',
+              title: 'Planilha Automática de Precificação',
               url: 'https://docs.google.com/spreadsheets/d/11gM2mDHJ9WlYyZT6_2afi7tm6pPPmznJ/edit?gid=789276910#gid=789276910'
             }
           ]
