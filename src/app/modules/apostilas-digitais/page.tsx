@@ -1,9 +1,14 @@
 
+'use client';
+
+import { useState } from 'react';
 import { modules } from '@/lib/course-data';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ChevronRight, FileText } from 'lucide-react';
+import { ArrowLeft, ChevronRight, FileText, X, ExternalLink, Download } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogOverlay, DialogPortal, DialogClose } from '@/components/ui/dialog';
+
 
 const materiaisAulas = [
     { title: 'Terço Casal', date: '5 de jan. de 2023', url: 'https://drive.google.com/file/d/12wDfuznRvcElAAiBRI-nkhdguCTur6uo/view?usp=sharing' },
@@ -28,27 +33,45 @@ const outrosModelos = [
     { title: 'Rosário com Alfinetes', date: '15 de nov. de 2023', url: 'https://drive.google.com/file/d/1TdjNtYVS36AGdkAnnCp8ss5B2ZyQRFLw/view?usp=sharing' },
 ];
 
-const PdfListItem = ({ title, date, url }: { title: string; date: string; url: string }) => (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="pdf-list-item">
+type Pdf = { title: string; date: string; url: string };
+
+const PdfListItem = ({ pdf, onPdfSelect }: { pdf: Pdf; onPdfSelect: (pdf: Pdf) => void }) => (
+    <button onClick={() => onPdfSelect(pdf)} className="pdf-list-item">
         <div className="flex items-center gap-4">
             <div className="pdf-icon">
                 <FileText size={20} />
             </div>
             <div>
-                <p className="font-semibold text-gray-800">{title}</p>
-                <p className="text-sm text-gray-500">{date}</p>
+                <p className="font-semibold text-gray-800 text-left">{pdf.title}</p>
+                <p className="text-sm text-gray-500">{pdf.date}</p>
             </div>
         </div>
         <ChevronRight size={20} className="text-gray-400" />
-    </a>
+    </button>
 );
 
 export default function ApostilasDigitaisPage() {
+  const [selectedPdf, setSelectedPdf] = useState<Pdf | null>(null);
+
   const module = modules.find(m => m.link === '/modules/apostilas-digitais');
 
   if (!module) {
     notFound();
   }
+
+  const handlePdfSelect = (pdf: Pdf) => {
+    setSelectedPdf(pdf);
+  };
+  
+  const closeDialog = () => setSelectedPdf(null);
+
+  const getEmbedUrl = (url: string) => {
+      const fileId = url.match(/id=([^&]+)/)?.[1];
+      return fileId ? `https://drive.google.com/file/d/${fileId}/preview` : url;
+  }
+  
+  const getDownloadUrl = (url: string) => url.replace('/view?usp=sharing', '?usp=sharing&download=1');
+
 
   return (
     <>
@@ -77,6 +100,8 @@ export default function ApostilasDigitaisPage() {
             border: 1px solid #e5e7eb;
             text-decoration: none;
             transition: all 0.2s;
+            width: 100%;
+            cursor: pointer;
         }
         .pdf-list-item:hover {
             border-color: #D2A85C;
@@ -111,6 +136,70 @@ export default function ApostilasDigitaisPage() {
         .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;
           background:linear-gradient(180deg,#f1c76c,#d1a45a);color:#2b210f;text-decoration:none;border:1px solid rgba(0,0,0,.08); font-weight: 600;}
         .btn-primary:hover { background:linear-gradient(180deg,#e9bf61,#c89c52); }
+
+        .pdf-dialog-overlay {
+          background-color: rgba(0,0,0,0.7);
+        }
+        .pdf-dialog-content {
+          width: 90vw;
+          max-width: 1000px;
+          height: 90vh;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          background: #f3f4f6;
+          border-radius: 1rem;
+          overflow: hidden;
+        }
+        .pdf-dialog-header {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          z-index: 20;
+        }
+        .pdf-viewer-body {
+            flex: 1;
+            position: relative;
+        }
+        .pdf-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .pdf-viewer-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.75rem 1.5rem;
+          background-color: #fff;
+          border-top: 1px solid #e5e7eb;
+        }
+        .pdf-viewer-footer .page-indicator {
+          background-color: #374151;
+          color: white;
+          padding: 0.25rem 0.75rem;
+          border-radius: 999px;
+          font-size: 0.875rem;
+        }
+        .pdf-viewer-footer .footer-buttons {
+          display: flex;
+          gap: 0.5rem;
+        }
+        .footer-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.5rem 1rem;
+          border: 1px solid #d1d5db;
+          border-radius: 0.5rem;
+          background-color: white;
+          font-weight: 600;
+          color: #374151;
+          text-decoration: none;
+        }
+        .footer-btn:hover {
+          background-color: #f9fafb;
+        }
       `}</style>
       
       <div className="back-btn-container" style={{maxWidth: '800px', margin: '16px auto', padding: '0 16px'}}>
@@ -133,17 +222,55 @@ export default function ApostilasDigitaisPage() {
         <div className="pdf-section">
             <h2>Materiais das Aulas</h2>
             <div className="pdf-list">
-                {materiaisAulas.map(pdf => <PdfListItem key={pdf.title} {...pdf} />)}
+                {materiaisAulas.map(pdf => <PdfListItem key={pdf.title} pdf={pdf} onPdfSelect={handlePdfSelect} />)}
             </div>
         </div>
 
          <div className="pdf-section">
             <h2>Outros Modelos de Terços</h2>
             <div className="pdf-list">
-                {outrosModelos.map(pdf => <PdfListItem key={pdf.title} {...pdf} />)}
+                {outrosModelos.map(pdf => <PdfListItem key={pdf.title} pdf={pdf} onPdfSelect={handlePdfSelect} />)}
             </div>
         </div>
       </main>
+
+       {selectedPdf && (
+        <Dialog open={!!selectedPdf} onOpenChange={(isOpen) => !isOpen && closeDialog()}>
+            <DialogPortal>
+                <DialogOverlay className="pdf-dialog-overlay" />
+                <DialogContent className="pdf-dialog-content">
+                    <div className="pdf-viewer-body">
+                         <iframe
+                            src={getEmbedUrl(selectedPdf.url)}
+                            className="pdf-iframe"
+                            title={selectedPdf.title}
+                        />
+                        <DialogClose className="absolute top-4 right-4 rounded-full bg-black/50 text-white p-1 hover:bg-black/70">
+                            <X size={20} />
+                        </DialogClose>
+                         <a href={selectedPdf.url} target="_blank" rel="noopener noreferrer" className="absolute top-4 right-12 rounded-full bg-black/50 text-white p-1 hover:bg-black/70">
+                            <ExternalLink size={20} />
+                        </a>
+                    </div>
+                    <div className="pdf-viewer-footer">
+                        <div className="footer-buttons">
+                            <a href={selectedPdf.url} target="_blank" rel="noopener noreferrer" className="footer-btn">
+                                <ExternalLink size={16}/>
+                                Abrir em nova aba
+                            </a>
+                            <a href={getDownloadUrl(selectedPdf.url)} download className="footer-btn">
+                                <Download size={16}/>
+                                Baixar PDF
+                            </a>
+                        </div>
+                         <div className="page-indicator">
+                            Página 1 / 1
+                        </div>
+                    </div>
+                </DialogContent>
+            </DialogPortal>
+        </Dialog>
+      )}
 
       <aside className="mod-progress">
         <div>
