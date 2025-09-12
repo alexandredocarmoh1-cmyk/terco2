@@ -221,15 +221,28 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
         .vip-card { margin-bottom: 1.5rem; }
         .vip-card:last-child { margin-bottom: 0; }
         .vip-warn {
+          background-color: #fff1f2;
+          border-radius: 0.75rem;
+          padding: 1rem;
+        }
+        .vip-warn .title {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
-          background-color: #fff1f2;
+          gap: 0.5rem;
+          font-size: 1.25rem;
+          font-weight: 700;
           color: #be123c;
-          padding: 1rem;
-          border-radius: 0.75rem;
-          font-weight: 500;
         }
+        .vip-warn p {
+          margin-top: 0.75rem;
+          color: #4b5563;
+          padding-left: 0.5rem;
+        }
+        .vip-warn p .price {
+          font-weight: 700;
+          color: #166534;
+        }
+
         .vip-card h3 {
           display: flex;
           align-items: center;
@@ -325,11 +338,14 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
         ) : (
           <div ref={vipLockRef} id="vip-lock">
             <div className="vip-card vip-warn">
-              <AlertTriangle className="h-6 w-6 shrink-0" />
-              <div>
-                <strong className="text-lg">Acesso Bloqueado!</strong>
-                <p className="text-sm">Esse bônus será liberado somente após a confirmação do pagamento da matrícula no valor único de R$10 reais. ❤️</p>
-              </div>
+              <h2 className="title">
+                  <AlertTriangle className="h-6 w-6" />
+                  <AlertTriangle className="h-6 w-6 text-amber-500 fill-current" />
+                  Acesso Bloqueado!
+              </h2>
+              <p>
+                Esse bônus será liberado somente após a confirmação do pagamento da matrícula no valor único de <span className="price">R$10 reais.</span> ❤️
+              </p>
             </div>
 
             <div className="vip-card vip-pix-section">
@@ -398,5 +414,6 @@ export default function BonusClientPage({ bonus }: { bonus: Bonus }) {
     </>
   );
 }
+
 
 
