@@ -16,7 +16,7 @@ export default function BonusPage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-       <div className="back-btn-container" style={{maxWidth: '1050px', margin: '16px auto', padding: '0 16px'}}>
+       <div className="back-btn-container">
           <Button asChild variant="ghost">
             <Link href="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -43,7 +43,3 @@ export async function generateStaticParams() {
       slug: bonus.link.split('/').pop(),
   }));
 }
-
-
-
-    

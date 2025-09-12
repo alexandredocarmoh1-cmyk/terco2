@@ -252,7 +252,7 @@ export default function ModuleClientPage({ module }: { module: Module }) {
           max-width: 320px;
           margin: 42px auto; 
           padding:16px;border:1px solid var(--line);border-radius:14px;
-          background:#fff;display:flex; flex-direction: column; align-items:flex-start; gap:12px;
+          background:#fff;display:flex; flex-direction: column; align-items:center; gap:12px;
           text-align: center;
         }
         .mod-progress div {
@@ -297,7 +297,7 @@ export default function ModuleClientPage({ module }: { module: Module }) {
           <strong>Parabéns pelo progresso! 🎉</strong>
           <p className="text-sm text-muted-foreground mt-1">Continue sua jornada explorando outros módulos disponíveis.</p>
         </div>
-        <a href="/" className="btn-primary">Ver Todos os Módulos</a>
+        <Link href="/" className="btn-primary">Ver Todos os Módulos</Link>
       </aside>
     </>
   );
