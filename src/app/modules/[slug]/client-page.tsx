@@ -39,13 +39,6 @@ function MaterialsSection() {
                 <li>Cruzes para montagem</li>
                 <li>Entremeios</li>
               </ul>
-
-              <h4>📿 Contas e pérolas</h4>
-              <ul>
-                <li>Contas, miçangas e pérolas variadas</li>
-                <li>Contas com detalhes especiais (cruz, santo)</li>
-                <li>Tamanhos para diferentes fios</li>
-              </ul>
             </div>
 
             <div>
@@ -90,7 +83,7 @@ function MaterialsSection() {
         .tip{margin-top:6px;background:#fff5c2;border:1px solid #f5e197;border-radius:12px;padding:10px 12px;color:#7c6515}
         .cols{display:grid;grid-template-columns:1fr;gap:16px}
         .cols h4{margin:8px 0 6px;font-size:16px}
-        .cols ul{margin:0 0 10px 18px;color:var(--muted,#64748b)}
+        .cols ul{margin:0 0 10px 18px;color:var(--muted,#64748b); list-style-type: disc; padding-left: 1.5rem;}
         .cta{display:flex;justify-content:center;margin-top:6px}
         .cta > .btn-primary { font-weight: 700; }
         @media(min-width:900px){
