@@ -95,7 +95,6 @@ export default function MeusFornecedoresPage() {
   const num = (s: string) => String(s||"").replace(/\D/g,"");
   const waMsg = encodeURIComponent("Olá! Vim do curso de Terços e gostaria de informações/preços.");
   const makeWA = (n: string) => `https://wa.me/55${num(n)}?text=${waMsg}`;
-  const initials = (t: string) => t.trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase() || "FX";
 
   return (
     <>
@@ -200,10 +199,7 @@ export default function MeusFornecedoresPage() {
                 <article className="card" data-id={s.id||''} key={s.id}>
                   {s.badge && <span className="badge">{s.badge}</span>}
                   <div className="head">
-                    {s.logo_url 
-                      ? <img className="logo" src={s.logo_url} alt={`Logo ${s.name}`} />
-                      : <div className="logo">{initials(s.name)}</div>
-                    }
+                    {s.logo_url && <img className="logo" src={s.logo_url} alt={`Logo ${s.name}`} /> }
                     <div>
                       <div className="name">{s.name||''}</div>
                       <div className="city">{s.city||''}</div>
