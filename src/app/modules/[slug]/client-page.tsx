@@ -42,6 +42,13 @@ function MaterialsSection() {
             </div>
 
             <div>
+              <h4>📿 Contas e pérolas</h4>
+              <ul>
+                <li>Contas, miçangas e pérolas variadas</li>
+                <li>Contas com detalhes especiais (cruz, santo)</li>
+                <li>Tamanhos para diferentes fios</li>
+              </ul>
+
               <h4>🧷 Acessórios da montagem</h4>
               <ul>
                 <li>Argolas em metal inox</li>
