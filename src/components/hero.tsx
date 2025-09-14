@@ -2,7 +2,7 @@ import { Crown } from 'lucide-react';
 
 export function Hero() {
   return (
-    <header className="w-full bg-gradient-to-br from-[#8B643E] to-[#B88E5E] rounded-b-[24px] text-white shadow-lg">
+    <header className="w-full bg-gradient-to-br from-[#4b2f1a] via-[#935624] to-[#d4a764] rounded-b-[24px] text-white shadow-lg">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12 text-center flex flex-col items-center justify-center min-h-[220px]">
         <h1 className="text-4xl md:text-5xl font-headline font-bold flex items-center justify-center flex-wrap gap-x-4 gap-y-2">
           <Crown className="transform -rotate-12 text-[#F2D479]" fill="#F2D479" size={40} strokeWidth={1.5}/>
