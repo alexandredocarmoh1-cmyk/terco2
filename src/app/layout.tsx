@@ -26,13 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={cn(fontInter.variable, fontPoppins.variable)}>
       <head></head>
       <body
         className={cn(
-          'font-body antialiased',
-          fontInter.variable,
-          fontPoppins.variable
+          'font-body antialiased'
         )}
       >
         {children}
